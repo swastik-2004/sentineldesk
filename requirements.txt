@@ -1,3 +1,4 @@
 agent-framework-foundry
 azure-identity
+azure-search-documents
 python-dotenv

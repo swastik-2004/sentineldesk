@@ -18,16 +18,23 @@ ticket -> Triage -> Retrieval -> Resolution -> escalation gate -> answer, or han
 1. **Microsoft Agent Framework, not Semantic Kernel.** Semantic Kernel stopped getting new features when Agent Framework 1.0 shipped (Apr 2026). Still a different framework from DocOps (LangChain).
 2. **FoundryChatClient, not portal-managed Foundry agents.** The app controls the pipeline order, so the prompts live in git next to the eval, and every eval result maps to an exact prompt version.
 3. **Escalation in plain code, not an LLM.** Deterministic and auditable; the threshold is tuned against the eval set.
-4. **Hybrid search (keyword + vector), no semantic ranker.** Error codes need exact keyword matches; the semantic ranker isn't available on the free search tier.
+4. **Semantic ranking (hybrid first stage, then the semantic ranker), chosen by measurement.** On 42 answerable tickets: keyword 69% hit@3, hybrid 83%, vector 98%, semantic 98%. Keyword noise dragged plain hybrid down on plain-language tickets. Vector and semantic tied on finding the right article; semantic won on telling answerable tickets from out-of-KB ones (decision 13). Trade-offs: an extra ranker call per query, free only under 1,000 queries a month, and on a large KB the ranker only sees the first stage's top 50.
 5. **Eval-first.** 50 checked tickets across 7 slices; every change gets measured.
 6. **gpt-4o now, a mini model later.** Run both on the eval set; switch to the mini only if the numbers hold.
 7. **Reuse the AI-103 Azure setup.** Project ai103-practice, gpt-4o, text-embedding-3-small, search service ai103-search-swastik (free tier). Nothing bills while idle.
 8. **Keyless auth.** AzureCliCredential on the laptop; managed identity if deployed.
+9. **Search roles split by layer.** Search Service Contributor to create the index, Search Index Data Contributor to load documents; the running app only needs Search Index Data Reader (least privilege: a compromised app can't edit or poison the KB).
+10. **One search document per KB article, no chunking.** Articles are about 100-150 words, so chunking would only split steps from the symptoms they belong to.
+11. **The vector embeds title + symptoms, not the steps.** Users describe symptoms, so that's what their query should match; steps are still keyword-searchable.
+12. **Embeddings computed in our code, not by an indexer.** Fewer moving parts on the free tier, and we control exactly what text gets embedded.
+13. **"No KB hit" = top semantic score below about 2.0 (provisional).** On 50 tickets, a 2.0 cut-off caught 6 of 8 out-of-KB tickets and wrongly flagged 2 of 42 answerable ones. Vector similarity caught the same 6 but flagged 3, and squeezed every ticket into 0.57-0.70, so its cut-off is fragile. The semantic score also has a documented meaning (2 = partly relevant). Out-of-KB tickets that look relevant on the surface (T38 projector vs the dock article) can't be caught by any search score; the Resolution agent's confidence has to catch those. Re-tuned in Session 5.
 
 ## Eval
 
 Slices: exact_code, paraphrase, severity, ambiguous, out_of_kb, injection, routine.
 Metrics: severity accuracy, hit@3, groundedness, escalation precision/recall, latency, cost.
+
+Leakage check: the KB and the tickets were written by the same author, so tickets reused the KB's words. The first paraphrase slice shared 60% of its words with the correct article, and keyword search scored 100% on it. Rewritten in plain user language: overlap now 7% (scripts/check_overlap.py).
 
 ## Who writes what
 
@@ -38,7 +45,7 @@ Metrics: severity accuracy, hit@3, groundedness, escalation precision/recall, la
 ## Build plan
 
 - [x] 1. Hello agent calls gpt-4o
-- [ ] 2. KB indexed (hybrid); an error-code query finds the right article
+- [x] 2. KB indexed; retrieval measured on the eval set; search mode chosen
 - [ ] 3. Triage agent with structured output; severity accuracy measured
 - [ ] 4. Retrieval agent; hit@3 measured
 - [ ] 5. Resolution agent + escalation gate
