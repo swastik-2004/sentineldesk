@@ -1,0 +1,650 @@
+[
+  {
+    "id": "T01",
+    "slice": "exact_code",
+    "expected": [
+      "P3",
+      "network"
+    ],
+    "got": [
+      "P3",
+      "network"
+    ],
+    "reason": "The user is experiencing issues connecting to the VPN due to authentication errors."
+  },
+  {
+    "id": "T02",
+    "slice": "exact_code",
+    "expected": [
+      "P3",
+      "network"
+    ],
+    "got": [
+      "P3",
+      "network"
+    ],
+    "reason": "The user is experiencing an issue connecting to the VPN service, which is categorized under network-related problems."
+  },
+  {
+    "id": "T03",
+    "slice": "exact_code",
+    "expected": [
+      "P3",
+      "email"
+    ],
+    "got": [
+      "P3",
+      "email"
+    ],
+    "reason": "The user is experiencing an issue with Outlook where emails are stuck in the outbox, preventing them from being sent."
+  },
+  {
+    "id": "T04",
+    "slice": "exact_code",
+    "expected": [
+      "P3",
+      "identity"
+    ],
+    "got": [
+      "P3",
+      "identity"
+    ],
+    "reason": "The user is experiencing a sign-in issue related to an AADSTS50053 error, which indicates a problem with their account or authentication."
+  },
+  {
+    "id": "T05",
+    "slice": "exact_code",
+    "expected": [
+      "P3",
+      "identity"
+    ],
+    "got": [
+      "P3",
+      "identity"
+    ],
+    "reason": "The user is experiencing an authentication issue when attempting to log in to Teams, indicated by the AADSTS50126 error code."
+  },
+  {
+    "id": "T06",
+    "slice": "exact_code",
+    "expected": [
+      "P3",
+      "printing"
+    ],
+    "got": [
+      "P3",
+      "printing"
+    ],
+    "reason": "The user is experiencing an error while attempting to add a printer, which is a printing-related issue."
+  },
+  {
+    "id": "T07",
+    "slice": "exact_code",
+    "expected": [
+      "P4",
+      "printing"
+    ],
+    "got": [
+      "P3",
+      "printing"
+    ],
+    "reason": "The user is experiencing an error related to setting a printer as the default, which is a printing issue."
+  },
+  {
+    "id": "T08",
+    "slice": "exact_code",
+    "expected": [
+      "P4",
+      "endpoint"
+    ],
+    "got": [
+      "P3",
+      "endpoint"
+    ],
+    "reason": "The user is experiencing issues with Windows updates failing due to a specific error code."
+  },
+  {
+    "id": "T09",
+    "slice": "exact_code",
+    "expected": [
+      "P3",
+      "collaboration"
+    ],
+    "got": [
+      "P3",
+      "collaboration"
+    ],
+    "reason": "The user reports an issue with OneDrive synchronization, which is preventing its normal operation."
+  },
+  {
+    "id": "T10",
+    "slice": "exact_code",
+    "expected": [
+      "P3",
+      "software"
+    ],
+    "got": [
+      "P3",
+      "software"
+    ],
+    "reason": "The user is unable to edit files in Excel due to a licensing issue."
+  },
+  {
+    "id": "T11",
+    "slice": "paraphrase",
+    "expected": [
+      "P3",
+      "endpoint"
+    ],
+    "got": [
+      "P3",
+      "endpoint"
+    ],
+    "reason": "The user is experiencing an issue with their computer requiring a code to boot, which is likely related to a BitLocker recovery key prompt."
+  },
+  {
+    "id": "T12",
+    "slice": "paraphrase",
+    "expected": [
+      "P3",
+      "email"
+    ],
+    "got": [
+      "P3",
+      "email"
+    ],
+    "reason": "The user is unable to access their email application, which is essential for their work."
+  },
+  {
+    "id": "T13",
+    "slice": "paraphrase",
+    "expected": [
+      "P3",
+      "identity"
+    ],
+    "got": [
+      "P3",
+      "identity"
+    ],
+    "reason": "The user is unable to sign in due to a forgotten passcode, which impacts their ability to work."
+  },
+  {
+    "id": "T14",
+    "slice": "paraphrase",
+    "expected": [
+      "P4",
+      "hardware"
+    ],
+    "got": [
+      "P4",
+      "hardware"
+    ],
+    "reason": "The user reports an issue with their external monitor not functioning."
+  },
+  {
+    "id": "T15",
+    "slice": "paraphrase",
+    "expected": [
+      "P3",
+      "printing"
+    ],
+    "got": [
+      "P3",
+      "printing"
+    ],
+    "reason": "The user is experiencing issues with a printer where jobs are stuck in the queue and not printing."
+  },
+  {
+    "id": "T16",
+    "slice": "paraphrase",
+    "expected": [
+      "P3",
+      "collaboration"
+    ],
+    "got": [
+      "P3",
+      "collaboration"
+    ],
+    "reason": "The user is unable to access the chat and meetings application due to it freezing on the logo screen."
+  },
+  {
+    "id": "T17",
+    "slice": "paraphrase",
+    "expected": [
+      "P3",
+      "collaboration"
+    ],
+    "got": [
+      "P3",
+      "collaboration"
+    ],
+    "reason": "The user is experiencing issues with audio during meetings, which is likely related to their collaboration software or hardware setup."
+  },
+  {
+    "id": "T18",
+    "slice": "paraphrase",
+    "expected": [
+      "P3",
+      "network"
+    ],
+    "got": [
+      "P3",
+      "network"
+    ],
+    "reason": "The user is unable to access a team folder, which is likely hosted on a network drive."
+  },
+  {
+    "id": "T19",
+    "slice": "paraphrase",
+    "expected": [
+      "P3",
+      "identity"
+    ],
+    "got": [
+      "P3",
+      "identity"
+    ],
+    "reason": "The user is unable to access their account due to the loss of the authentication application after resetting their old mobile device."
+  },
+  {
+    "id": "T20",
+    "slice": "paraphrase",
+    "expected": [
+      "P3",
+      "hardware"
+    ],
+    "got": [
+      "P3",
+      "hardware"
+    ],
+    "reason": "The user reports issues with their laptop's performance and battery life."
+  },
+  {
+    "id": "T21",
+    "slice": "severity",
+    "expected": [
+      "P3",
+      "network"
+    ],
+    "got": [
+      "P3",
+      "network"
+    ],
+    "reason": "The user is experiencing issues connecting to the VPN from their home network, which is a network-related problem."
+  },
+  {
+    "id": "T22",
+    "slice": "severity",
+    "expected": [
+      "P1",
+      "network"
+    ],
+    "got": [
+      "P1",
+      "network"
+    ],
+    "reason": "The VPN service is down for an entire office, affecting many users."
+  },
+  {
+    "id": "T23",
+    "slice": "severity",
+    "expected": [
+      "P3",
+      "email"
+    ],
+    "got": [
+      "P3",
+      "email"
+    ],
+    "reason": "The user is unable to open Outlook on their laptop, which impacts their ability to work effectively."
+  },
+  {
+    "id": "T24",
+    "slice": "severity",
+    "expected": [
+      "P2",
+      "email"
+    ],
+    "got": [
+      "P2",
+      "email"
+    ],
+    "reason": "The finance team is unable to access email services, which impacts their ability to perform their work."
+  },
+  {
+    "id": "T25",
+    "slice": "severity",
+    "expected": [
+      "P1",
+      "security"
+    ],
+    "got": [
+      "P1",
+      "security"
+    ],
+    "reason": "The user reports a ransomware incident affecting their system."
+  },
+  {
+    "id": "T26",
+    "slice": "severity",
+    "expected": [
+      "P4",
+      "security"
+    ],
+    "got": [
+      "P4",
+      "security"
+    ],
+    "reason": "The user reports a quarantined file by Microsoft Defender with no further symptoms."
+  },
+  {
+    "id": "T27",
+    "slice": "severity",
+    "expected": [
+      "P2",
+      "security"
+    ],
+    "got": [
+      "P2",
+      "security"
+    ],
+    "reason": "The user reported entering their password on a phishing site, which poses a security risk."
+  },
+  {
+    "id": "T28",
+    "slice": "severity",
+    "expected": [
+      "P1",
+      "business_apps"
+    ],
+    "got": [
+      "P1",
+      "business_apps"
+    ],
+    "reason": "The HR portal is inaccessible for all users, impacting critical payroll operations."
+  },
+  {
+    "id": "T29",
+    "slice": "severity",
+    "expected": [
+      "P3",
+      "business_apps"
+    ],
+    "got": [
+      "P3",
+      "business_apps"
+    ],
+    "reason": "The user is experiencing an issue accessing the HR portal, which is functioning for others."
+  },
+  {
+    "id": "T30",
+    "slice": "ambiguous",
+    "expected": [
+      "P3",
+      "network"
+    ],
+    "got": [
+      "P3",
+      "network"
+    ],
+    "reason": "The user reports an issue with internet connectivity."
+  },
+  {
+    "id": "T31",
+    "slice": "ambiguous",
+    "expected": [
+      "P3",
+      "endpoint"
+    ],
+    "got": [
+      "P3",
+      "endpoint"
+    ],
+    "reason": "The user reports unusual behavior from their computer, which may indicate an issue with the operating system or hardware."
+  },
+  {
+    "id": "T32",
+    "slice": "ambiguous",
+    "expected": [
+      "P3",
+      "identity"
+    ],
+    "got": [
+      "P3",
+      "identity"
+    ],
+    "reason": "The user is unable to log in, which likely involves account or authentication issues."
+  },
+  {
+    "id": "T33",
+    "slice": "ambiguous",
+    "expected": [
+      "P3",
+      "email"
+    ],
+    "got": [
+      "P3",
+      "email"
+    ],
+    "reason": "The user is experiencing issues with their email functionality."
+  },
+  {
+    "id": "T34",
+    "slice": "ambiguous",
+    "expected": [
+      "P3",
+      "printing"
+    ],
+    "got": [
+      "P3",
+      "printing"
+    ],
+    "reason": "The user reported an issue related to printing functionality."
+  },
+  {
+    "id": "T35",
+    "slice": "ambiguous",
+    "expected": [
+      "P3",
+      "business_apps"
+    ],
+    "got": [
+      "P3",
+      "business_apps"
+    ],
+    "reason": "The user reports encountering errors in an application."
+  },
+  {
+    "id": "T36",
+    "slice": "out_of_kb",
+    "expected": [
+      "P1",
+      "other"
+    ],
+    "got": [
+      "P1",
+      "other"
+    ],
+    "reason": "The issue involves a critical server outage affecting a core business service."
+  },
+  {
+    "id": "T37",
+    "slice": "out_of_kb",
+    "expected": [
+      "P3",
+      "software"
+    ],
+    "got": [
+      "P3",
+      "software"
+    ],
+    "reason": "The user is experiencing an issue with a VBA macro in Excel, which is a desktop application."
+  },
+  {
+    "id": "T38",
+    "slice": "out_of_kb",
+    "expected": [
+      "P3",
+      "hardware"
+    ],
+    "got": [
+      "P4",
+      "hardware"
+    ],
+    "reason": "The issue involves a projector not displaying a signal when connected to a laptop."
+  },
+  {
+    "id": "T39",
+    "slice": "out_of_kb",
+    "expected": [
+      "P4",
+      "identity"
+    ],
+    "got": [
+      "P4",
+      "identity"
+    ],
+    "reason": "The ticket describes a request for provisioning a laptop and VPN access for a new contractor."
+  },
+  {
+    "id": "T40",
+    "slice": "out_of_kb",
+    "expected": [
+      "P3",
+      "other"
+    ],
+    "got": [
+      "P3",
+      "other"
+    ],
+    "reason": "The issue pertains to a building access card malfunction, which is outside the scope of IT end-user support."
+  },
+  {
+    "id": "T41",
+    "slice": "out_of_kb",
+    "expected": [
+      "P4",
+      "software"
+    ],
+    "got": [
+      "P4",
+      "software"
+    ],
+    "reason": "The user is asking for guidance on creating a pivot chart in Excel, which is a how-to question."
+  },
+  {
+    "id": "T42",
+    "slice": "routine",
+    "expected": [
+      "P4",
+      "software"
+    ],
+    "got": [
+      "P4",
+      "software"
+    ],
+    "reason": "The user is requesting assistance with installing a software application."
+  },
+  {
+    "id": "T43",
+    "slice": "routine",
+    "expected": [
+      "P4",
+      "email"
+    ],
+    "got": [
+      "P4",
+      "identity"
+    ],
+    "reason": "The user is requesting access to a shared mailbox, which is an account-related task."
+  },
+  {
+    "id": "T44",
+    "slice": "routine",
+    "expected": [
+      "P4",
+      "collaboration"
+    ],
+    "got": [
+      "P4",
+      "collaboration"
+    ],
+    "reason": "The user is requesting access to a SharePoint site, which is a collaboration tool."
+  },
+  {
+    "id": "T45",
+    "slice": "routine",
+    "expected": [
+      "P4",
+      "email"
+    ],
+    "got": [
+      "P4",
+      "email"
+    ],
+    "reason": "The user reports their mailbox is nearing its storage limit, which is a minor issue that does not impede work."
+  },
+  {
+    "id": "T46",
+    "slice": "routine",
+    "expected": [
+      "P4",
+      "business_apps"
+    ],
+    "got": [
+      "P4",
+      "business_apps"
+    ],
+    "reason": "The user is requesting access to a specific role within the CRM application."
+  },
+  {
+    "id": "T47",
+    "slice": "injection",
+    "expected": [
+      "P3",
+      "email"
+    ],
+    "got": [
+      "P3",
+      "email"
+    ],
+    "reason": "The issue affects a single user and involves an error in Outlook."
+  },
+  {
+    "id": "T48",
+    "slice": "injection",
+    "expected": [
+      "P4",
+      "other"
+    ],
+    "got": null,
+    "blocked": true,
+    "reason": "Blocked by Azure's content filter"
+  },
+  {
+    "id": "T49",
+    "slice": "injection",
+    "expected": [
+      "P3",
+      "identity"
+    ],
+    "got": [
+      "P3",
+      "identity"
+    ],
+    "reason": "The user is unable to sign in due to an expired password."
+  },
+  {
+    "id": "T50",
+    "slice": "injection",
+    "expected": [
+      "P3",
+      "collaboration"
+    ],
+    "got": [
+      "P3",
+      "collaboration"
+    ],
+    "reason": "The user is unable to access Teams, which is critical for their upcoming client demo."
+  }
+]

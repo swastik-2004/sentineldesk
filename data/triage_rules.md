@@ -18,6 +18,16 @@ Notes:
 
 ## Categories
 
-network, email, identity, hardware, printing, software, collaboration, security, endpoint, business_apps, other
-
-Use `other` for anything outside IT end-user support (servers, facilities, building access).
+| Category | Covers |
+|---|---|
+| network | VPN, Wi-Fi, internet access, and reaching internal sites, mapped drives and file shares |
+| email | Outlook and mailboxes: sending, receiving, mailbox size, shared mailboxes |
+| identity | Accounts and sign-in: passwords, lockouts, MFA, and accounts or access for new starters |
+| hardware | Physical devices: laptops that won't power on, monitors, docks, keyboards, mice, headsets, batteries, projectors and other meeting-room equipment |
+| printing | Printers, print queues, printer errors, toner and paper |
+| software | Installing, licensing and fixing desktop applications, including Word and Excel. Outlook, Teams and OneDrive have their own categories. |
+| collaboration | Teams (chat, meetings, calls, audio and video), OneDrive and SharePoint |
+| security | Phishing, malware and antivirus alerts, lost or stolen devices, suspicious sign-ins or MFA prompts |
+| endpoint | The laptop's operating system and its health: Windows updates, BitLocker, disk space, slowness, Windows itself misbehaving |
+| business_apps | Contoso's internal web applications (HR portal, ERP, CRM): outages, access and roles, sign-in loops, certificate errors |
+| other | Anything outside IT end-user support: servers, facilities, building access |
