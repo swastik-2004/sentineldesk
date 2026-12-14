@@ -27,8 +27,9 @@ ticket -> Triage -> Retrieval -> Resolution -> escalation gate -> answer, or han
 10. **One search document per KB article, no chunking.** Articles are about 100-150 words, so chunking would only split steps from the symptoms they belong to.
 11. **The vector embeds title + symptoms, not the steps.** Users describe symptoms, so that's what their query should match; steps are still keyword-searchable.
 12. **Embeddings computed in our code, not by an indexer.** Fewer moving parts on the free tier, and we control exactly what text gets embedded.
-13. **"No KB hit" = top semantic score below about 2.0 (provisional).** On 50 tickets, a 2.0 cut-off caught 6 of 8 out-of-KB tickets and wrongly flagged 2 of 42 answerable ones. Vector similarity caught the same 6 but flagged 3, and squeezed every ticket into 0.57-0.70, so its cut-off is fragile. The semantic score also has a documented meaning (2 = partly relevant). Out-of-KB tickets that look relevant on the surface (T38 projector vs the dock article) can't be caught by any search score; the Resolution agent's confidence has to catch those. Re-tuned in Session 5.
-14. **Each category has a one-line definition in triage_rules.md.** The first triage eval (92% severity, 86% category) mixed up our in-house labels (endpoint, collaboration, business_apps) with generic ones (hardware, software), because the rules listed names only. Rule for prompt changes: fix gaps in the rules, never patch individual eval answers, or the eval stops measuring anything. Definitions took category accuracy from 86% to 98% but caused one regression (shared-mailbox access filed under identity, because the identity definition said "access"); fixed with a general precedence rule: access to a resource belongs to that resource's category.
+13. **"No KB hit" = top semantic score below 2.0.** Measured twice. Raw ticket text: a 2.0 cut-off caught 6 of 8 out-of-KB tickets and wrongly flagged 2 of 42 answerable ones; vector similarity did worse and squeezed every ticket into 0.57-0.70. With rewritten queries (decision 15): 6 of 8 caught, 1 of 42 wrongly flagged (T31 at 1.99). The data's "best" cut-off was 1.991 with 0 wrong, but that's fitted to these 50 tickets; 2.0 is a round number with a documented meaning (2 = partly relevant). T38 (projector vs the dock article) and T35 stay above the line: no search score can catch them, so the Resolution agent's confidence must.
+14. **Each category has a one-line definition in triage_rules.md.** The first triage eval (92% severity, 86% category) mixed up our in-house labels (endpoint, collaboration, business_apps) with generic ones (hardware, software), because the rules listed names only. Rule for prompt changes: fix gaps in the rules, never patch individual eval answers, or the eval stops measuring anything. Definitions took category accuracy from 86% to 98% but caused one regression (shared-mailbox access filed under identity, because the identity definition said "access"); fixed with a general precedence rule: access to a resource belongs to that resource's category. Final: severity 46/49, category 48/49; T48 blocked by Azure's content filter. Known ambiguous label: T39 (a laptop plus an account in one ticket) flips between identity and hardware with small wording changes; left as is.
+15. **Retrieval rewrites the ticket with an LLM before searching.** Tested, not assumed. On 42 answerable tickets: raw text hit@3 41/42, top-1 37/42; rewritten hit@3 42/42, top-1 40/42; about 1 second slower. It turns user language into KB language ("toasty, sounds like a jet engine" became "overheating, loud fan noise"). Kept error codes intact and dropped injected instructions from queries. Known weakness: it sometimes adds its own commentary to vague tickets (T31) despite a rule against it.
 
 ## Eval
 
@@ -47,8 +48,8 @@ Leakage check: the KB and the tickets were written by the same author, so ticket
 
 - [x] 1. Hello agent calls gpt-4o
 - [x] 2. KB indexed; retrieval measured on the eval set; search mode chosen
-- [ ] 3. Triage agent with structured output; severity accuracy measured
-- [ ] 4. Retrieval agent; hit@3 measured
+- [x] 3. Triage agent with structured output: severity 94%, category 98% (frozen)
+- [x] 4. Retrieval: LLM query rewrite + semantic search (hit@3 42/42, top-1 40/42)
 - [ ] 5. Resolution agent + escalation gate
 - [ ] 6. FastAPI endpoint; one ticket end to end
 - [ ] 7. Full eval run -> EVAL_REPORT.md
