@@ -22,7 +22,7 @@ Notes:
 |---|---|
 | network | VPN, Wi-Fi, internet access, and reaching internal sites, mapped drives and file shares |
 | email | Outlook and mailboxes: sending, receiving, mailbox size, shared mailboxes |
-| identity | Accounts and sign-in: passwords, lockouts, MFA, and accounts or access for new starters |
+| identity | The user's account itself: passwords, lockouts, MFA, sign-in, and setting up accounts for new starters |
 | hardware | Physical devices: laptops that won't power on, monitors, docks, keyboards, mice, headsets, batteries, projectors and other meeting-room equipment |
 | printing | Printers, print queues, printer errors, toner and paper |
 | software | Installing, licensing and fixing desktop applications, including Word and Excel. Outlook, Teams and OneDrive have their own categories. |
@@ -31,3 +31,5 @@ Notes:
 | endpoint | The laptop's operating system and its health: Windows updates, BitLocker, disk space, slowness, Windows itself misbehaving |
 | business_apps | Contoso's internal web applications (HR portal, ERP, CRM): outages, access and roles, sign-in loops, certificate errors |
 | other | Anything outside IT end-user support: servers, facilities, building access |
+
+Access to a specific resource (a shared mailbox, a SharePoint site, a role in an app) belongs to that resource's category, not identity.

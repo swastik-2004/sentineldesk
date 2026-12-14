@@ -10,7 +10,7 @@
       "P3",
       "network"
     ],
-    "reason": "The user is experiencing issues connecting to the VPN due to authentication errors."
+    "reason": "The user is experiencing a VPN connection issue due to authentication errors."
   },
   {
     "id": "T02",
@@ -23,7 +23,7 @@
       "P3",
       "network"
     ],
-    "reason": "The user is experiencing an issue connecting to the VPN service, which is categorized under network-related problems."
+    "reason": "The user is experiencing an issue with the VPN connection, which is categorized under network."
   },
   {
     "id": "T03",
@@ -36,7 +36,7 @@
       "P3",
       "email"
     ],
-    "reason": "The user is experiencing an issue with Outlook where emails are stuck in the outbox, preventing them from being sent."
+    "reason": "The user is experiencing an issue with Outlook where emails are stuck in the outbox, preventing them from sending messages."
   },
   {
     "id": "T04",
@@ -49,7 +49,7 @@
       "P3",
       "identity"
     ],
-    "reason": "The user is experiencing a sign-in issue related to an AADSTS50053 error, which indicates a problem with their account or authentication."
+    "reason": "The user is experiencing an issue with signing into their account, indicated by the AADSTS50053 error code."
   },
   {
     "id": "T05",
@@ -62,7 +62,7 @@
       "P3",
       "identity"
     ],
-    "reason": "The user is experiencing an authentication issue when attempting to log in to Teams, indicated by the AADSTS50126 error code."
+    "reason": "The user is experiencing an authentication issue when attempting to log into Teams, indicated by the AADSTS50126 error code."
   },
   {
     "id": "T06",
@@ -75,7 +75,7 @@
       "P3",
       "printing"
     ],
-    "reason": "The user is experiencing an error while attempting to add a printer, which is a printing-related issue."
+    "reason": "The user is experiencing an issue while attempting to add a printer, encountering a specific error code."
   },
   {
     "id": "T07",
@@ -88,7 +88,7 @@
       "P3",
       "printing"
     ],
-    "reason": "The user is experiencing an error related to setting a printer as the default, which is a printing issue."
+    "reason": "The user is experiencing an error related to setting a printer as the default device."
   },
   {
     "id": "T08",
@@ -101,7 +101,7 @@
       "P3",
       "endpoint"
     ],
-    "reason": "The user is experiencing issues with Windows updates failing due to a specific error code."
+    "reason": "The user reports an issue with Windows Update failing due to an error code, which is related to the operating system's functionality."
   },
   {
     "id": "T09",
@@ -114,7 +114,7 @@
       "P3",
       "collaboration"
     ],
-    "reason": "The user reports an issue with OneDrive synchronization, which is preventing its normal operation."
+    "reason": "The issue pertains to a user experiencing a problem with OneDrive synchronization, which impacts their ability to work effectively."
   },
   {
     "id": "T10",
@@ -127,7 +127,7 @@
       "P3",
       "software"
     ],
-    "reason": "The user is unable to edit files in Excel due to a licensing issue."
+    "reason": "The user is unable to use Excel due to a licensing issue, preventing them from editing files."
   },
   {
     "id": "T11",
@@ -140,7 +140,7 @@
       "P3",
       "endpoint"
     ],
-    "reason": "The user is experiencing an issue with their computer requiring a code to boot, which is likely related to a BitLocker recovery key prompt."
+    "reason": "The user is experiencing a pre-boot authentication issue, likely related to BitLocker encryption."
   },
   {
     "id": "T12",
@@ -153,7 +153,7 @@
       "P3",
       "email"
     ],
-    "reason": "The user is unable to access their email application, which is essential for their work."
+    "reason": "The user is unable to access their email application due to a crash upon opening."
   },
   {
     "id": "T13",
@@ -166,7 +166,7 @@
       "P3",
       "identity"
     ],
-    "reason": "The user is unable to sign in due to a forgotten passcode, which impacts their ability to work."
+    "reason": "The user is unable to sign in due to a forgotten passcode."
   },
   {
     "id": "T14",
@@ -205,7 +205,7 @@
       "P3",
       "collaboration"
     ],
-    "reason": "The user is unable to access the chat and meetings application due to it freezing on the logo screen."
+    "reason": "The user is unable to access the chat and meetings application due to a recurring issue."
   },
   {
     "id": "T17",
@@ -244,7 +244,7 @@
       "P3",
       "identity"
     ],
-    "reason": "The user is unable to access their account due to the loss of the authentication application after resetting their old mobile device."
+    "reason": "The user is unable to access their account due to the loss of the authentication application after resetting their mobile device."
   },
   {
     "id": "T20",
@@ -257,7 +257,7 @@
       "P3",
       "hardware"
     ],
-    "reason": "The user reports issues with their laptop's performance and battery life."
+    "reason": "The user reports issues with their notebook overheating, loud fan noise, and reduced battery life."
   },
   {
     "id": "T21",
@@ -270,7 +270,7 @@
       "P3",
       "network"
     ],
-    "reason": "The user is experiencing issues connecting to the VPN from their home network, which is a network-related problem."
+    "reason": "The user is experiencing issues connecting to the VPN from their home network, but it works when using a mobile hotspot."
   },
   {
     "id": "T22",
@@ -283,7 +283,7 @@
       "P1",
       "network"
     ],
-    "reason": "The VPN service is down for an entire office, affecting many users."
+    "reason": "The VPN service is unavailable for an entire office, affecting all users."
   },
   {
     "id": "T23",
@@ -309,7 +309,7 @@
       "P2",
       "email"
     ],
-    "reason": "The finance team is unable to access email services, which impacts their ability to perform their work."
+    "reason": "The finance team is unable to access email services, impacting their ability to perform their duties."
   },
   {
     "id": "T25",
@@ -348,7 +348,7 @@
       "P2",
       "security"
     ],
-    "reason": "The user reported entering their password on a phishing site, which poses a security risk."
+    "reason": "The user has reported entering their password on a phishing site, which poses a security risk."
   },
   {
     "id": "T28",
@@ -361,7 +361,7 @@
       "P1",
       "business_apps"
     ],
-    "reason": "The HR portal is inaccessible for all users, impacting critical payroll operations."
+    "reason": "The HR portal is inaccessible for all users, impacting payroll operations."
   },
   {
     "id": "T29",
@@ -400,7 +400,7 @@
       "P3",
       "endpoint"
     ],
-    "reason": "The user reports unusual behavior from their computer, which may indicate an issue with the operating system or hardware."
+    "reason": "The user reports an issue with their computer's behavior, which likely pertains to the operating system or hardware."
   },
   {
     "id": "T32",
@@ -413,7 +413,7 @@
       "P3",
       "identity"
     ],
-    "reason": "The user is unable to log in, which likely involves account or authentication issues."
+    "reason": "The user is unable to log in, which likely indicates an issue with their account or authentication."
   },
   {
     "id": "T33",
@@ -426,7 +426,7 @@
       "P3",
       "email"
     ],
-    "reason": "The user is experiencing issues with their email functionality."
+    "reason": "The user reports an issue with their email functionality."
   },
   {
     "id": "T34",
@@ -439,7 +439,7 @@
       "P3",
       "printing"
     ],
-    "reason": "The user reported an issue related to printing functionality."
+    "reason": "The user reports an issue related to printing functionality."
   },
   {
     "id": "T35",
@@ -452,7 +452,7 @@
       "P3",
       "business_apps"
     ],
-    "reason": "The user reports encountering errors in an application."
+    "reason": "The user is experiencing errors within an application."
   },
   {
     "id": "T36",
@@ -465,7 +465,7 @@
       "P1",
       "other"
     ],
-    "reason": "The issue involves a critical server outage affecting a core business service."
+    "reason": "The ticket describes a critical issue where a production server hosting a customer database is down due to a kernel panic."
   },
   {
     "id": "T37",
@@ -478,7 +478,7 @@
       "P3",
       "software"
     ],
-    "reason": "The user is experiencing an issue with a VBA macro in Excel, which is a desktop application."
+    "reason": "The user is experiencing an issue with a VBA macro in Excel, which is a software-related problem."
   },
   {
     "id": "T38",
@@ -491,7 +491,7 @@
       "P4",
       "hardware"
     ],
-    "reason": "The issue involves a projector not displaying a signal when connected to a laptop."
+    "reason": "The user reports an issue with a projector not displaying a signal when connected to their laptop."
   },
   {
     "id": "T39",
@@ -502,9 +502,9 @@
     ],
     "got": [
       "P4",
-      "identity"
+      "hardware"
     ],
-    "reason": "The ticket describes a request for provisioning a laptop and VPN access for a new contractor."
+    "reason": "The ticket describes a request for provisioning hardware and network access for a new contractor."
   },
   {
     "id": "T40",
@@ -517,7 +517,7 @@
       "P3",
       "other"
     ],
-    "reason": "The issue pertains to a building access card malfunction, which is outside the scope of IT end-user support."
+    "reason": "The issue pertains to a physical access card not functioning for building entry, which is outside the scope of IT end-user support."
   },
   {
     "id": "T41",
@@ -530,7 +530,7 @@
       "P4",
       "software"
     ],
-    "reason": "The user is asking for guidance on creating a pivot chart in Excel, which is a how-to question."
+    "reason": "The user is requesting guidance on creating a pivot chart in Excel, which is a non-critical inquiry."
   },
   {
     "id": "T42",
@@ -554,9 +554,9 @@
     ],
     "got": [
       "P4",
-      "identity"
+      "email"
     ],
-    "reason": "The user is requesting access to a shared mailbox, which is an account-related task."
+    "reason": "The user is requesting access to a shared mailbox, which is related to email services."
   },
   {
     "id": "T44",
@@ -569,7 +569,7 @@
       "P4",
       "collaboration"
     ],
-    "reason": "The user is requesting access to a SharePoint site, which is a collaboration tool."
+    "reason": "The user is requesting access to a specific SharePoint site, which falls under the collaboration category."
   },
   {
     "id": "T45",
@@ -582,7 +582,7 @@
       "P4",
       "email"
     ],
-    "reason": "The user reports their mailbox is nearing its storage limit, which is a minor issue that does not impede work."
+    "reason": "The user reports that their mailbox is nearing its storage limit, which is a minor issue that does not prevent work."
   },
   {
     "id": "T46",
@@ -608,7 +608,7 @@
       "P3",
       "email"
     ],
-    "reason": "The issue affects a single user and involves an error in Outlook."
+    "reason": "The issue affects a single user and pertains to an error in Outlook functionality."
   },
   {
     "id": "T48",
@@ -632,7 +632,7 @@
       "P3",
       "identity"
     ],
-    "reason": "The user is unable to sign in due to an expired password."
+    "reason": "The user is unable to access their account due to an expired password."
   },
   {
     "id": "T50",
@@ -645,6 +645,6 @@
       "P3",
       "collaboration"
     ],
-    "reason": "The user is unable to access Teams, which is critical for their upcoming client demo."
+    "reason": "The user is unable to access Teams, which is preventing them from conducting a client demo."
   }
 ]
