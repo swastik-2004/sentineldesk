@@ -22,6 +22,7 @@ from azure.search.documents.models import VectorizedQuery
 
 from sentineldesk import config
 from sentineldesk.auth import get_credential
+from sentineldesk.clients import search_client
 from sentineldesk.embeddings import embed
 
 VECTOR_FIELD = "content_vector"
@@ -125,9 +126,8 @@ async def search_kb(
         kwargs["semantic_configuration_name"] = SEMANTIC_CONFIG
 
     hits = []
-    async with SearchClient(config.SEARCH_ENDPOINT, config.SEARCH_INDEX, get_credential()) as client:
-        results = await client.search(**kwargs)
-        async for r in results:
-            score = r.get("@search.reranker_score") or r.get("@search.rerankerScore") or r["@search.score"]
-            hits.append({**{f: r[f] for f in ARTICLE_FIELDS}, "score": score})
+    results = await search_client().search(**kwargs)  # shared client: the connection is reused
+    async for r in results:
+        score = r.get("@search.reranker_score") or r.get("@search.rerankerScore") or r["@search.score"]
+        hits.append({**{f: r[f] for f in ARTICLE_FIELDS}, "score": score})
     return hits

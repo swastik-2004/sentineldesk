@@ -12,6 +12,7 @@ import time
 from sentineldesk import config
 from sentineldesk.metrics import hit_at_k
 from sentineldesk.retrieval import build_rewriter, retrieve
+from sentineldesk.runner import run
 
 PARALLEL = 4
 
@@ -80,4 +81,4 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    run(main())

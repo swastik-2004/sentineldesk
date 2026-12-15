@@ -8,6 +8,7 @@ import asyncio
 import sys
 
 from sentineldesk.kb_index import search_kb
+from sentineldesk.runner import run
 
 EXAMPLE_QUERIES = [
     "error 868",
@@ -29,4 +30,4 @@ async def main(queries: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1:] or EXAMPLE_QUERIES))
+    run(main(sys.argv[1:] or EXAMPLE_QUERIES))

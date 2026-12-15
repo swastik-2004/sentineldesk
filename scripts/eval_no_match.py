@@ -17,6 +17,7 @@ from sentineldesk import config
 from sentineldesk.embeddings import embed
 from sentineldesk.kb_index import search_kb
 from sentineldesk.retrieval import build_rewriter, rewrite_query
+from sentineldesk.runner import run
 
 MODES = ["vector", "semantic"]
 
@@ -86,4 +87,4 @@ async def main(use_rewrite: bool) -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main(use_rewrite="rewrite" in sys.argv[1:]))
+    run(main(use_rewrite="rewrite" in sys.argv[1:]))

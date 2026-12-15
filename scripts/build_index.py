@@ -2,10 +2,9 @@
 
 Run from the project folder:  python -m scripts.build_index
 """
-import asyncio
-
 from sentineldesk.kb_index import rebuild_index
+from sentineldesk.runner import run
 
 if __name__ == "__main__":
-    count = asyncio.run(rebuild_index())
+    count = run(rebuild_index())
     print(f"Indexed {count} KB articles")

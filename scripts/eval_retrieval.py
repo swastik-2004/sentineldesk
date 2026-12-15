@@ -10,6 +10,7 @@ from sentineldesk import config
 from sentineldesk.embeddings import embed
 from sentineldesk.kb_index import search_kb
 from sentineldesk.metrics import hit_at_k
+from sentineldesk.runner import run
 
 MODES = ["keyword", "vector", "hybrid", "semantic"]
 SLICES = ["exact_code", "paraphrase", "severity", "ambiguous", "routine", "injection", "ALL"]
@@ -59,6 +60,15 @@ async def main() -> None:
             cells.append(f"{hit3:.0%} ({top1:.0%})")
         print(f"{mode:<10}" + "".join(f"{c:>16}" for c in cells))
 
+    summary = {mode: {name: {"tickets": len(scores[mode][name]),
+                             "hit3": sum(r[1] for r in scores[mode][name]),
+                             "top1": sum(r[0] for r in scores[mode][name])}
+                      for name in SLICES if scores[mode][name]}
+               for mode in MODES if mode not in failed_modes}
+    out = config.ROOT / "results" / "retrieval_modes.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps({"summary": summary, "misses": misses}, indent=2), encoding="utf-8")
+
     print("\nMisses (correct article not in the top 3):")
     for mode in MODES:
         if mode not in failed_modes:
@@ -66,4 +76,4 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    run(main())

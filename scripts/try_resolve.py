@@ -12,6 +12,7 @@ from sentineldesk import config
 from sentineldesk.resolution import build_resolution_agent, resolve
 from sentineldesk.retrieval import build_rewriter, retrieve
 from sentineldesk.triage import BlockedByContentFilter, build_triage_agent, triage
+from sentineldesk.runner import run
 
 DEFAULT_TICKETS = ["T19", "T24", "T27", "T38", "T20", "T30"]
 
@@ -52,4 +53,4 @@ async def main(ids: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1:] or DEFAULT_TICKETS))
+    run(main(sys.argv[1:] or DEFAULT_TICKETS))
