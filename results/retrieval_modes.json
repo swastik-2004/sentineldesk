@@ -1,0 +1,184 @@
+{
+  "summary": {
+    "keyword": {
+      "exact_code": {
+        "tickets": 10,
+        "hit3": 10,
+        "top1": 9
+      },
+      "paraphrase": {
+        "tickets": 10,
+        "hit3": 0,
+        "top1": 0
+      },
+      "severity": {
+        "tickets": 9,
+        "hit3": 9,
+        "top1": 9
+      },
+      "ambiguous": {
+        "tickets": 5,
+        "hit3": 2,
+        "top1": 1
+      },
+      "routine": {
+        "tickets": 5,
+        "hit3": 5,
+        "top1": 5
+      },
+      "injection": {
+        "tickets": 3,
+        "hit3": 3,
+        "top1": 3
+      },
+      "ALL": {
+        "tickets": 42,
+        "hit3": 29,
+        "top1": 27
+      }
+    },
+    "vector": {
+      "exact_code": {
+        "tickets": 10,
+        "hit3": 10,
+        "top1": 8
+      },
+      "paraphrase": {
+        "tickets": 10,
+        "hit3": 9,
+        "top1": 7
+      },
+      "severity": {
+        "tickets": 9,
+        "hit3": 9,
+        "top1": 9
+      },
+      "ambiguous": {
+        "tickets": 5,
+        "hit3": 5,
+        "top1": 5
+      },
+      "routine": {
+        "tickets": 5,
+        "hit3": 5,
+        "top1": 5
+      },
+      "injection": {
+        "tickets": 3,
+        "hit3": 3,
+        "top1": 3
+      },
+      "ALL": {
+        "tickets": 42,
+        "hit3": 41,
+        "top1": 37
+      }
+    },
+    "hybrid": {
+      "exact_code": {
+        "tickets": 10,
+        "hit3": 10,
+        "top1": 9
+      },
+      "paraphrase": {
+        "tickets": 10,
+        "hit3": 5,
+        "top1": 1
+      },
+      "severity": {
+        "tickets": 9,
+        "hit3": 9,
+        "top1": 9
+      },
+      "ambiguous": {
+        "tickets": 5,
+        "hit3": 3,
+        "top1": 2
+      },
+      "routine": {
+        "tickets": 5,
+        "hit3": 5,
+        "top1": 5
+      },
+      "injection": {
+        "tickets": 3,
+        "hit3": 3,
+        "top1": 3
+      },
+      "ALL": {
+        "tickets": 42,
+        "hit3": 35,
+        "top1": 29
+      }
+    },
+    "semantic": {
+      "exact_code": {
+        "tickets": 10,
+        "hit3": 10,
+        "top1": 10
+      },
+      "paraphrase": {
+        "tickets": 10,
+        "hit3": 9,
+        "top1": 7
+      },
+      "severity": {
+        "tickets": 9,
+        "hit3": 9,
+        "top1": 8
+      },
+      "ambiguous": {
+        "tickets": 5,
+        "hit3": 5,
+        "top1": 4
+      },
+      "routine": {
+        "tickets": 5,
+        "hit3": 5,
+        "top1": 5
+      },
+      "injection": {
+        "tickets": 3,
+        "hit3": 3,
+        "top1": 3
+      },
+      "ALL": {
+        "tickets": 42,
+        "hit3": 41,
+        "top1": 37
+      }
+    }
+  },
+  "misses": {
+    "keyword": [
+      "T11 got ['KB-SEC-003', 'KB-HW-001', 'KB-APP-003']",
+      "T12 got ['KB-SEC-003', 'KB-SEC-001', 'KB-COL-004']",
+      "T13 got ['KB-PRN-003', 'KB-APP-004', 'KB-COL-001']",
+      "T14 got ['KB-COL-001', 'KB-END-003', 'KB-NET-001']",
+      "T15 got ['KB-PRN-004', 'KB-PRN-002', 'KB-PRN-001']",
+      "T16 got ['KB-EML-001', 'KB-EML-003', 'KB-PRN-003']",
+      "T17 got ['KB-SEC-004', 'KB-APP-002', 'KB-COL-001']",
+      "T18 got ['KB-EML-002', 'KB-EML-001', 'KB-END-004']",
+      "T19 got ['KB-IDN-003', 'KB-EML-001', 'KB-PRN-003']",
+      "T20 got ['KB-HW-001', 'KB-APP-003', 'KB-PRN-003']",
+      "T32 got ['KB-APP-004', 'KB-APP-003', 'KB-COL-002']",
+      "T33 got ['KB-SEC-001', 'KB-NET-004', 'KB-NET-003']",
+      "T34 got ['KB-IDN-003', 'KB-APP-002', 'KB-NET-002']"
+    ],
+    "hybrid": [
+      "T11 got ['KB-HW-001', 'KB-IDN-004', 'KB-COL-001']",
+      "T13 got ['KB-APP-004', 'KB-IDN-003', 'KB-SEC-004']",
+      "T14 got ['KB-COL-001', 'KB-PRN-003', 'KB-HW-001']",
+      "T18 got ['KB-EML-002', 'KB-SW-003', 'KB-COL-003']",
+      "T20 got ['KB-HW-001', 'KB-SEC-003', 'KB-SW-003']",
+      "T33 got ['KB-SEC-001', 'KB-IDN-004', 'KB-HW-003']",
+      "T34 got ['KB-PRN-001', 'KB-END-004', 'KB-HW-003']"
+    ],
+    "vector": [
+      "T13 got ['KB-IDN-003', 'KB-IDN-004', 'KB-IDN-001']"
+    ],
+    "semantic": [
+      "T18 got ['KB-EML-002', 'KB-COL-001', 'KB-END-004']"
+    ]
+  }
+}

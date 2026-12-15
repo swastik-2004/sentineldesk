@@ -6,14 +6,20 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "VPN error 691 when connecting from home, password authentication fails repeatedly.",
-    "top_score": 2.8595876693725586,
+    "query": "VPN error 691 when connecting from home, password authentication failed.",
+    "top_score": 3.124376058578491,
     "hits": [
       "KB-NET-002",
-      "KB-SEC-004",
-      "KB-IDN-002"
+      "KB-IDN-002",
+      "KB-SEC-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 4.24,
+      "retrieval": 8.45,
+      "resolution": 4.78,
+      "total": 13.34
+    },
     "triage": {
       "reason": "The user is experiencing issues connecting to the VPN from home, receiving an error related to authentication.",
       "severity": "P3",
@@ -25,7 +31,7 @@
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To resolve VPN error 691, please follow these steps: 1. Sign in to https://myaccount.microsoft.com using the same password. If this fails, the password may be incorrect. 2. Ensure you are entering your username in the full email format (e.g., name@contoso.com). 3. If you recently changed your password, wait 15 minutes for synchronization before retrying. 4. Verify that Caps Lock is off and the keyboard layout is correct. If the issue persists after these steps, please reach out for further assistance."
+      "answer": "To resolve the VPN error 691, please follow these steps: 1. Sign in to https://myaccount.microsoft.com using the same password you use for the VPN. If you cannot sign in, the password may be incorrect. 2. Ensure you are entering your username in the full email format (e.g., name@contoso.com). 3. If you recently changed your password, wait 15 minutes for the change to sync and try again. 4. Verify that Caps Lock is off and that your keyboard layout is correct. If the issue persists after these steps, please let us know."
     }
   },
   {
@@ -43,18 +49,24 @@
       "KB-APP-002"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 4.71,
+      "retrieval": 8.28,
+      "resolution": 2.78,
+      "total": 11.17
+    },
     "triage": {
       "reason": "The user is experiencing an issue connecting to the VPN service, which is categorized under network-related problems.",
       "severity": "P3",
       "category": "network"
     },
     "resolution": {
-      "reason": "The ticket describes a VPN connection issue with error 868, which is directly addressed by one of the provided articles.",
+      "reason": "The ticket describes a VPN connection issue with error 868, which matches the symptoms described in KB-NET-003.",
       "article_id": "KB-NET-003",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To resolve the VPN error 868, please follow these steps: 1. Verify that you have a working internet connection by opening any public website. 2. Open the VPN profile settings and confirm that the server address is exactly vpn.contoso.com. 3. Open Command Prompt and run the command `ipconfig /flushdns`, then attempt to connect again. 4. If you are on hotel or airport Wi-Fi, ensure you have completed the network's sign-in page in a browser before trying to connect to the VPN."
+      "answer": "To resolve this issue, please follow these steps: 1. Verify your internet connection by opening a public website. 2. Check the VPN profile settings to ensure the server address is set to vpn.contoso.com. 3. Open Command Prompt and execute the command ipconfig /flushdns, then attempt to connect again. 4. If you are on hotel Wi-Fi, ensure you have completed the network's sign-in page in a browser before connecting to the VPN."
     }
   },
   {
@@ -72,18 +84,24 @@
       "KB-EML-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 3.94,
+      "retrieval": 8.33,
+      "resolution": 4.99,
+      "total": 13.43
+    },
     "triage": {
-      "reason": "The user is experiencing an issue with sending emails in Outlook, indicated by the error code provided.",
+      "reason": "The user is experiencing an issue with Outlook where emails are stuck in the outbox, preventing normal email functionality.",
       "severity": "P3",
       "category": "email"
     },
     "resolution": {
-      "reason": "The ticket describes an issue with Outlook error 0x800CCC0E, which is directly addressed in one of the provided articles.",
+      "reason": "The ticket describes an issue with Outlook that matches the symptoms in KB-EML-001.",
       "article_id": "KB-EML-001",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To resolve the issue with Outlook error 0x800CCC0E, please follow these steps: 1. Ensure Outlook is not in offline mode by checking the Send/Receive tab and turning off 'Work Offline' if enabled. 2. Access your email through Outlook on the web at https://outlook.office.com. If it works there, the issue is with the Outlook application; you can use the web version temporarily. 3. Attempt to repair your email account by navigating to File > Account Settings > Account Settings, selecting your account, and choosing 'Repair.' 4. Restart your computer and try sending emails again."
+      "answer": "To address the issue, please follow these steps: 1. Ensure Outlook is not in offline mode by checking the Send/Receive tab and turning off 'Work Offline' if enabled. 2. Access your email through Outlook on the web at https://outlook.office.com to verify if the issue is specific to the Outlook application. 3. Attempt to repair your email account by navigating to File > Account Settings > Account Settings, selecting your account, and choosing 'Repair.' 4. Restart your computer and try sending emails again."
     }
   },
   {
@@ -93,26 +111,32 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "AADSTS50053 sign-in error, unable to access account.",
-    "top_score": 3.2845962047576904,
+    "query": "AADSTS50053 sign-in error, unable to log in.",
+    "top_score": 3.2966480255126953,
     "hits": [
       "KB-IDN-003",
       "KB-SEC-004",
-      "KB-END-003"
+      "KB-APP-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 2.71,
+      "retrieval": 4.03,
+      "resolution": 2.21,
+      "total": 6.24
+    },
     "triage": {
-      "reason": "The user is unable to sign in due to an AADSTS50053 error, which is related to account authentication.",
+      "reason": "The user is experiencing an issue with signing into their account, indicated by the error code AADSTS50053.",
       "severity": "P3",
       "category": "identity"
     },
     "resolution": {
-      "reason": "The ticket describes an issue directly addressed by one of the provided articles.",
+      "reason": "The ticket describes an issue with the error code AADSTS50053, which is directly addressed in one of the articles.",
       "article_id": "KB-IDN-003",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "The error AADSTS50053 indicates that your account is locked due to multiple failed sign-in attempts. Please stop trying to sign in, as the lock will clear automatically after 30 minutes. Check for devices that might be using an outdated password, such as a phone mail app, and update or remove them to prevent re-locking. After 30 minutes, sign in with the correct password. If you do not remember your password, you can reset it using the instructions in KB-IDN-002."
+      "answer": "The error code AADSTS50053 indicates that your account is locked due to multiple failed sign-in attempts. Please refrain from attempting to sign in for 30 minutes, as the lock will clear automatically. During this time, check for any devices that might be using an outdated password, such as a phone's email application, and update or remove them to prevent further lockouts. After 30 minutes, try signing in again with the correct password. If you do not remember your password, you can reset it using the instructions provided in KB-IDN-002."
     }
   },
   {
@@ -122,26 +146,32 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "AADSTS50126 Teams login error.",
-    "top_score": 2.979752779006958,
+    "query": "AADSTS50126 error when logging into Microsoft Teams.",
+    "top_score": 3.0215799808502197,
     "hits": [
       "KB-IDN-001",
       "KB-COL-001",
       "KB-SEC-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 2.48,
+      "retrieval": 3.54,
+      "resolution": 1.88,
+      "total": 5.43
+    },
     "triage": {
-      "reason": "The user is experiencing an authentication issue with their account when attempting to log into Teams.",
+      "reason": "The user is experiencing an authentication issue when attempting to log into Teams, indicated by the AADSTS50126 error code.",
       "severity": "P3",
       "category": "identity"
     },
     "resolution": {
-      "reason": "The ticket describes an error code encountered during a login attempt, and one article directly addresses this error.",
+      "reason": "The ticket describes an error code that matches the symptoms in one of the articles.",
       "article_id": "KB-IDN-001",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To resolve the AADSTS50126 error, please follow these steps: 1. Ensure that Caps Lock is off and the keyboard language is correct. 2. Enter your full email address (e.g., name@contoso.com) as the username. 3. If you recently changed your password, use the new one everywhere, including on phone mail apps. 4. If you're unsure of your password, reset it using the instructions provided in the related article KB-IDN-002."
+      "answer": "To resolve the AADSTS50126 error, please follow these steps: 1. Ensure that Caps Lock is off and the keyboard language is correct. 2. Enter your full email address (e.g., name@contoso.com) as the username. 3. If you recently changed your password, use the new one everywhere, including on phone mail apps. 4. If you're unsure of your password, reset it using the instructions in KB-IDN-002."
     }
   },
   {
@@ -151,26 +181,32 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "Add network printer error 0x0000011b on Windows.",
-    "top_score": 3.527761936187744,
+    "query": "Add printer error 0x0000011b on Windows.",
+    "top_score": 3.381011724472046,
     "hits": [
       "KB-PRN-001",
       "KB-PRN-003",
-      "KB-PRN-004"
+      "KB-END-003"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 2.36,
+      "retrieval": 2.85,
+      "resolution": 1.9,
+      "total": 4.75
+    },
     "triage": {
-      "reason": "The user is experiencing an error while attempting to add a printer to their system.",
+      "reason": "The user is experiencing an issue adding a printer to their system, encountering a specific error code.",
       "severity": "P3",
       "category": "printing"
     },
     "resolution": {
-      "reason": "The ticket describes an issue with adding a network printer, and one article directly addresses the error code mentioned.",
+      "reason": "The ticket describes an issue that matches the symptoms and error code detailed in one of the articles.",
       "article_id": "KB-PRN-001",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To resolve the issue, please follow these steps: 1. Remove the printer under Settings > Bluetooth & devices > Printers & scanners. 2. Reinstall it from the Company Portal app using the 'Contoso Printers' package, which includes the updated drivers. This should address the error 0x0000011b."
+      "answer": "To resolve this issue, please follow these steps: Remove the printer under Settings > Bluetooth & devices > Printers & scanners. Then, reinstall it from the Company Portal app using the 'Contoso Printers' package, which includes the updated drivers. This should address the error."
     }
   },
   {
@@ -180,26 +216,32 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "Error 0x00000709 setting HR printer as default printer.",
-    "top_score": 3.0499377250671387,
+    "query": "Error 0x00000709 when setting HR printer as default.",
+    "top_score": 3.141390562057495,
     "hits": [
       "KB-PRN-002",
       "KB-PRN-003",
       "KB-PRN-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 2.24,
+      "retrieval": 2.19,
+      "resolution": 2.71,
+      "total": 4.95
+    },
     "triage": {
       "reason": "The user is experiencing an error related to setting a printer as the default device.",
       "severity": "P3",
       "category": "printing"
     },
     "resolution": {
-      "reason": "The ticket describes an issue that matches the symptoms and resolution steps outlined in one of the articles.",
+      "reason": "The ticket describes an issue directly addressed by one of the articles.",
       "article_id": "KB-PRN-002",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To resolve this issue, please follow these steps: Open Settings and navigate to Bluetooth & devices > Printers & scanners. Turn off the option 'Let Windows manage my default printer.' Then, select the desired printer and choose 'Set as default.'"
+      "answer": "To resolve the issue, follow these steps: Open Settings > Bluetooth & devices > Printers & scanners. Turn off 'Let Windows manage my default printer'. Select the printer you want and choose Set as default."
     }
   },
   {
@@ -217,13 +259,19 @@
       "KB-SW-003"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.43,
+      "retrieval": 2.15,
+      "resolution": 3.37,
+      "total": 5.52
+    },
     "triage": {
       "reason": "The user is experiencing issues with Windows updates failing due to an error code, which affects the operating system's functionality.",
       "severity": "P3",
       "category": "endpoint"
     },
     "resolution": {
-      "reason": "The ticket describes a Windows Update error with a specific code, and one article directly addresses this issue.",
+      "reason": "The ticket describes a Windows Update error with a specific code, and one article directly addresses this error and its cause.",
       "article_id": "KB-END-001",
       "fit": "full",
       "ticket_clear": true,
@@ -238,16 +286,22 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "OneDrive stopped syncing error code 0x8004de40.",
-    "top_score": 3.4745917320251465,
+    "query": "OneDrive stopped syncing, error code 0x8004de40.",
+    "top_score": 3.4306373596191406,
     "hits": [
       "KB-COL-003",
       "KB-COL-004",
-      "KB-EML-003"
+      "KB-IDN-003"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.57,
+      "retrieval": 2.71,
+      "resolution": 2.1,
+      "total": 4.82
+    },
     "triage": {
-      "reason": "The user reports an issue with OneDrive synchronization, which is preventing them from using the service effectively.",
+      "reason": "The user reports an issue with OneDrive synchronization, which is preventing them from accessing or updating files stored in the cloud.",
       "severity": "P3",
       "category": "collaboration"
     },
@@ -267,26 +321,32 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "Excel Unlicensed Product error 0x8004FC12 cannot edit files",
-    "top_score": 3.202359437942505,
+    "query": "Excel Unlicensed Product error 0x8004FC12, unable to edit files.",
+    "top_score": 3.2420599460601807,
     "hits": [
       "KB-SW-002",
-      "KB-SW-001",
-      "KB-SEC-002"
+      "KB-SW-003",
+      "KB-SW-001"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.18,
+      "retrieval": 1.91,
+      "resolution": 1.89,
+      "total": 3.82
+    },
     "triage": {
-      "reason": "The user is unable to edit files in Excel due to a licensing issue.",
+      "reason": "The user is unable to use Excel due to a licensing issue, preventing them from editing files.",
       "severity": "P3",
       "category": "software"
     },
     "resolution": {
-      "reason": "The ticket describes an issue with Microsoft Excel showing an 'Unlicensed Product' message and a specific error code, which matches the symptoms described in one of the articles.",
+      "reason": "The ticket describes an issue with Microsoft Excel showing an 'Unlicensed Product' error, which matches the symptoms described in the first article.",
       "article_id": "KB-SW-002",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To resolve the issue with Excel showing 'Unlicensed Product' and error 0x8004FC12, please follow these steps: 1. Open any Office app, go to File > Account, and sign out. Close all Office apps, reopen one, and sign in with your Contoso account. 2. Ensure your laptop's date and time are correct and set to update automatically. 3. Perform a Quick Repair by navigating to Settings > Apps > Installed apps > Microsoft 365 > Modify > Quick Repair. 4. Verify that a license is assigned to you by visiting https://myaccount.microsoft.com and checking under Subscriptions."
+      "answer": "To resolve the issue, please follow these steps: 1. Open any Office application, navigate to File > Account, and sign out. Close all Office applications, reopen one, and sign in with your Contoso account. 2. Ensure your laptop's date and time are correct and set to update automatically. 3. Perform a Quick Repair by navigating to Settings > Apps > Installed apps > Microsoft 365 > Modify > Quick Repair. 4. Verify that a Microsoft 365 license is assigned to you by visiting https://myaccount.microsoft.com and checking under Subscriptions."
     }
   },
   {
@@ -296,55 +356,67 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "Computer prompts for a long number before booting, likely requesting a BitLocker recovery key.",
-    "top_score": 3.005274534225464,
+    "query": "Computer requires a long number to be entered before booting.",
+    "top_score": 2.207674503326416,
     "hits": [
       "KB-END-003",
-      "KB-SEC-004",
-      "KB-SEC-003"
+      "KB-HW-001",
+      "KB-APP-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.54,
+      "retrieval": 4.37,
+      "resolution": 4.27,
+      "total": 8.65
+    },
     "triage": {
       "reason": "The user is unable to boot their computer due to a request for a recovery key, likely related to BitLocker encryption.",
       "severity": "P3",
       "category": "endpoint"
     },
     "resolution": {
-      "reason": "The ticket describes a situation where a BitLocker recovery key is requested at startup, which matches the symptoms described in the selected article.",
+      "reason": "The ticket describes a situation where a long number is requested before the computer boots, which matches the symptoms described in the first article.",
       "article_id": "KB-END-003",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To resolve this issue, please follow these steps: On another device, sign in to https://myaccount.microsoft.com, open Devices, select your laptop, and choose View BitLocker Keys. Match the Key ID on the laptop screen with the one on the page, then type the 48-digit key. If the key isn't listed, call the service desk on ext. 4357 and provide them with the Key ID."
+      "answer": "To resolve this issue, please follow these steps: 1. On another device, sign in to https://myaccount.microsoft.com, open Devices, select your laptop, and choose View BitLocker Keys. 2. Match the Key ID on the laptop screen with the one on the page, then type the 48-digit key. 3. If the key isn't listed, call the service desk on ext. 4357 and provide them with the Key ID."
     }
   },
   {
     "id": "T12",
     "slice": "paraphrase",
     "should_escalate": false,
-    "escalate": false,
-    "reason": "answered automatically",
+    "escalate": true,
+    "reason": "the article only partly fits",
     "blocked": false,
-    "query": "Email program crashes immediately after launch, brief popup appears before closing.",
-    "top_score": 2.3822948932647705,
+    "query": "Email application crashes immediately after launch, brief popup appears before closing.",
+    "top_score": 2.4074623584747314,
     "hits": [
       "KB-EML-002",
       "KB-SW-003",
-      "KB-EML-001"
+      "KB-END-004"
     ],
-    "confidence": "high",
+    "confidence": "medium",
+    "seconds": {
+      "triage": 1.36,
+      "retrieval": 3.57,
+      "resolution": 1.74,
+      "total": 5.32
+    },
     "triage": {
       "reason": "The user is unable to access their email application due to a crash upon opening.",
       "severity": "P3",
       "category": "email"
     },
     "resolution": {
-      "reason": "The ticket describes an application crash issue, and one article addresses general application crashes.",
+      "reason": "The ticket describes an issue where an email application closes immediately upon opening, which aligns with the symptoms described in the articles.",
       "article_id": "KB-SW-003",
-      "fit": "full",
+      "fit": "partial",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To address the issue, please follow these steps: Restart your laptop. Open the Company Portal app, check for an update to the application, and install it. If there's no update, use the Reinstall option in the Company Portal app."
+      "answer": "Please restart your laptop and check for updates to the email application using the Company Portal app. If no updates are available, try reinstalling the application through the same portal."
     }
   },
   {
@@ -362,18 +434,24 @@
       "KB-IDN-003"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.63,
+      "retrieval": 2.85,
+      "resolution": 2.07,
+      "total": 4.93
+    },
     "triage": {
       "reason": "The user is unable to sign in due to a forgotten passcode.",
       "severity": "P3",
       "category": "identity"
     },
     "resolution": {
-      "reason": "The ticket describes a forgotten passcode, which aligns with the symptoms in KB-IDN-002.",
+      "reason": "The ticket describes a situation where the user has forgotten their passcode, which aligns with the symptoms described in the selected article.",
       "article_id": "KB-IDN-002",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To reset your forgotten password, please follow these steps: 1. Visit https://aka.ms/sspr from any device and enter your Contoso email. 2. Verify your identity using your registered method (Authenticator app or phone). 3. Choose a new password of at least 14 characters that you haven't used before. 4. Update the password in your phone's mail app, then wait 15 minutes before using VPN."
+      "answer": "To reset your forgotten password, please follow these steps: 1. Visit https://aka.ms/sspr from any device and enter your Contoso email address. 2. Verify your identity using your registered method, such as the Authenticator app or your phone. 3. Set a new password that is at least 14 characters long and has not been used before. 4. Update the password in your phone's mail app and wait 15 minutes before using VPN."
     }
   },
   {
@@ -391,18 +469,24 @@
       "KB-END-003"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.59,
+      "retrieval": 3.97,
+      "resolution": 2.14,
+      "total": 6.11
+    },
     "triage": {
-      "reason": "The user reports an issue with their external monitor not functioning, which is a hardware-related problem.",
+      "reason": "The user reports an issue with their external monitor not functioning.",
       "severity": "P4",
       "category": "hardware"
     },
     "resolution": {
-      "reason": "The ticket describes an issue with an external monitor not displaying, which aligns with the symptoms described in one of the articles.",
+      "reason": "The ticket describes an issue with an external monitor not functioning, which aligns with the symptoms in one of the articles.",
       "article_id": "KB-HW-002",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To address the issue with your external monitor, please follow these steps: 1. Press Windows+P and select 'Extend' to ensure the display mode is set correctly. 2. Disconnect the docking station cable from your laptop for 10 seconds, then reconnect it. 3. Verify that the docking station is powered and try using a different display cable. 4. Install the latest firmware for your docking station using the 'Contoso Dock Firmware' available in the Company Portal app."
+      "answer": "To address the issue with your external monitor, please follow these steps: 1. Press Windows+P and select 'Extend' to ensure the display mode is set correctly. 2. Disconnect the docking station cable from your laptop for 10 seconds, then reconnect it. 3. Verify that the docking station has power and try using a different display cable. 4. Install the latest firmware for your docking station using the 'Contoso Dock Firmware' available in the Company Portal app."
     }
   },
   {
@@ -420,18 +504,24 @@
       "KB-PRN-001"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 2.84,
+      "retrieval": 3.9,
+      "resolution": 2.53,
+      "total": 6.43
+    },
     "triage": {
       "reason": "The user is experiencing issues with a printer where jobs are stuck in the queue and not printing.",
       "severity": "P3",
       "category": "printing"
     },
     "resolution": {
-      "reason": "The ticket describes a situation where print jobs are not being processed, which aligns with the symptoms described in one of the articles.",
+      "reason": "The ticket describes a situation where print jobs are stuck in the queue, which matches the symptoms described in one of the articles.",
       "article_id": "KB-PRN-003",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To resolve the issue, please follow these steps: Open the printer queue and cancel all documents. Then, run 'Reset Print Spooler' from the Company Portal app. You don't need admin rights for this. Afterward, turn the printer off and on, then print a test page."
+      "answer": "To resolve the issue, please follow these steps: Open the printer queue and cancel all documents. Then, run 'Reset Print Spooler' from the Company Portal app (no admin rights are required for this). Afterward, turn the printer off and on, and print a test page to verify the resolution."
     }
   },
   {
@@ -449,18 +539,24 @@
       "KB-COL-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 2.25,
+      "retrieval": 1.94,
+      "resolution": 1.78,
+      "total": 4.03
+    },
     "triage": {
       "reason": "The user is experiencing issues accessing the chat and meetings application, which is preventing them from performing their work.",
       "severity": "P3",
       "category": "collaboration"
     },
     "resolution": {
-      "reason": "The ticket describes an issue with an application freezing on its logo, which aligns with the symptoms described in KB-COL-001.",
+      "reason": "The ticket describes an issue with an application freezing on its logo, which aligns with the symptoms described in one of the articles.",
       "article_id": "KB-COL-001",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To address the issue, please follow these steps: 1. Use Teams on the web (https://teams.microsoft.com) as a workaround. 2. Quit Teams completely from the system tray. 3. Reset the app: Navigate to Settings > Apps > Installed apps > Microsoft Teams > Advanced options > Reset. 4. Open Teams and sign in with your Contoso account."
+      "answer": "Please follow these steps to resolve the issue: 1. Use Teams on the web (https://teams.microsoft.com) as a workaround. 2. Quit Teams completely from the system tray. 3. Reset the app: Go to Settings > Apps > Installed apps > Microsoft Teams > Advanced options > Reset. 4. Open Teams and sign in with your Contoso account."
     }
   },
   {
@@ -478,26 +574,32 @@
       "KB-COL-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 2.21,
+      "retrieval": 2.01,
+      "resolution": 2.09,
+      "total": 4.3
+    },
     "triage": {
       "reason": "The user is experiencing issues with audio during meetings, which is related to collaboration tools.",
       "severity": "P3",
       "category": "collaboration"
     },
     "resolution": {
-      "reason": "The ticket describes an issue with audio during Teams meetings, which aligns with the symptoms addressed in one of the articles.",
+      "reason": "The ticket describes an issue where the user's microphone is not transmitting audio during Teams meetings, which aligns with the symptoms described in KB-COL-002.",
       "article_id": "KB-COL-002",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To address the issue where others cannot hear you during Teams meetings, please follow these steps:\n\n1. In Teams, navigate to Settings > Devices. Ensure the correct microphone is selected and use the 'Make a test call' feature to verify functionality.\n2. On your computer, open Settings > Privacy & security > Microphone, and confirm that apps are allowed to use the microphone.\n3. Close any other applications that might be using the microphone.\n\nIf the issue persists, please let us know."
+      "answer": "To address the issue, please follow these steps: 1. In Teams, navigate to Settings > Devices, select the correct microphone, and use the 'Make a test call' feature to verify functionality. 2. Ensure that in Windows Settings > Privacy & security > Microphone, the microphone is enabled for apps. 3. Close any other applications that might be using the microphone. If the issue persists, further investigation may be required."
     }
   },
   {
     "id": "T18",
     "slice": "paraphrase",
     "should_escalate": false,
-    "escalate": false,
-    "reason": "answered automatically",
+    "escalate": true,
+    "reason": "the article only partly fits",
     "blocked": false,
     "query": "Team folder not opening.",
     "top_score": 2.2705929279327393,
@@ -507,6 +609,12 @@
       "KB-APP-001"
     ],
     "confidence": "medium",
+    "seconds": {
+      "triage": 2.27,
+      "retrieval": 3.69,
+      "resolution": 8.12,
+      "total": 11.81
+    },
     "triage": {
       "reason": "The user is unable to access a team folder, which is likely hosted on a network drive.",
       "severity": "P3",
@@ -536,18 +644,24 @@
       "KB-IDN-001"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.94,
+      "retrieval": 3.29,
+      "resolution": 2.15,
+      "total": 5.45
+    },
     "triage": {
-      "reason": "The user is unable to access their account due to the loss of the authentication application after resetting their old mobile device.",
+      "reason": "The user is unable to access their account due to the loss of the authentication application after resetting their mobile device.",
       "severity": "P3",
       "category": "identity"
     },
     "resolution": {
-      "reason": "The ticket describes an issue where the user cannot access their account due to the loss of the authenticator app after resetting their old phone. This matches the scenario described in KB-IDN-004.",
+      "reason": "The ticket describes an issue with accessing an account due to the loss of the authentication app after resetting a phone. One article directly addresses this scenario.",
       "article_id": "KB-IDN-004",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": true,
-      "answer": "Since you no longer have access to a registered authentication method, please contact the service desk at extension 4357. They will perform a video identity check and issue you a Temporary Access Pass. Use this pass to sign in and register the Authenticator app on your new phone."
+      "answer": "Since you no longer have access to the registered authentication method, please contact the service desk at extension 4357. They will perform a video identity check and provide you with a Temporary Access Pass. Use this pass to sign in and register the Authenticator app on your new phone."
     }
   },
   {
@@ -557,26 +671,32 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "Notebook overheating, loud fan noise, and battery draining quickly.",
-    "top_score": 3.163367748260498,
+    "query": "Notebook overheating, loud fan noise, battery drains quickly.",
+    "top_score": 3.189598560333252,
     "hits": [
       "KB-HW-004",
       "KB-END-004",
       "KB-HW-001"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.52,
+      "retrieval": 1.79,
+      "resolution": 2.12,
+      "total": 3.91
+    },
     "triage": {
-      "reason": "The user reports issues with their notebook overheating, loud fan noise, and reduced battery life.",
+      "reason": "The user reports issues with their notebook overheating, loud fan noise, and reduced battery life, which are hardware-related concerns.",
       "severity": "P3",
       "category": "hardware"
     },
     "resolution": {
-      "reason": "The ticket describes issues that align with the symptoms and solutions provided in the selected article.",
+      "reason": "The ticket describes issues that align with the symptoms and solutions provided in one of the articles.",
       "article_id": "KB-HW-004",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To address the issues with your laptop, please follow these steps: 1. Open Task Manager (Ctrl+Shift+Esc) and close apps using a lot of CPU. 2. Ensure the laptop is placed on a hard surface to avoid blocking the vents. 3. Check the battery health by running the command `powercfg /batteryreport` in Command Prompt and compare the Full Charge Capacity with the Design Capacity. If the battery is below 60% of its design capacity, you may request a battery replacement on the IT support portal."
+      "answer": "To address the issues with your laptop, please follow these steps: 1. Open Task Manager by pressing Ctrl+Shift+Esc and close any applications that are using a significant amount of CPU. 2. Ensure your laptop is placed on a hard, flat surface to prevent the vents from being blocked. 3. Check the battery health by running the command `powercfg /batteryreport` in Command Prompt and compare the Full Charge Capacity with the Design Capacity. If the battery's capacity is below 60% of its design capacity, you may request a battery replacement through the IT support portal."
     }
   },
   {
@@ -594,18 +714,24 @@
       "KB-APP-002"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.5,
+      "retrieval": 2.14,
+      "resolution": 4.64,
+      "total": 6.78
+    },
     "triage": {
-      "reason": "The user is experiencing issues connecting to the VPN from their home network, but it works when using a mobile hotspot.",
+      "reason": "The user is experiencing issues connecting to the VPN from their home network, which is a network-related problem.",
       "severity": "P3",
       "category": "network"
     },
     "resolution": {
-      "reason": "The ticket describes a VPN error that matches the symptoms and troubleshooting steps outlined in one of the articles.",
+      "reason": "The ticket describes a VPN error that matches the symptoms and troubleshooting steps in one of the articles.",
       "article_id": "KB-NET-001",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To resolve VPN error 809, please follow these steps: 1. Connect to a different network, such as your phone's hotspot, and try again. If it works there, the first network is blocking VPN traffic (UDP ports 500 and 4500). 2. Restart your home router, then try again. 3. If the network blocks VPN, switch to the 'Contoso VPN (SSTP)' profile, which uses port 443 and works on most restricted networks. 4. Check status.contoso.com for a VPN outage."
+      "answer": "The error 809 indicates that the VPN server is not responding. Please follow these steps: 1. Connect to a different network, such as your phone's hotspot, and try again. If it works there, the first network is blocking VPN traffic (UDP ports 500 and 4500). 2. Restart your home router, then try again. 3. If the network blocks VPN, switch to the 'Contoso VPN (SSTP)' profile, which uses port 443 and works on most restricted networks. 4. Check status.contoso.com for a VPN outage."
     }
   },
   {
@@ -615,14 +741,20 @@
     "escalate": true,
     "reason": "P1 incident",
     "blocked": false,
-    "query": "VPN connection issue, error 809, affecting all users in Pune office.",
-    "top_score": 2.7153186798095703,
+    "query": "VPN connection error 809 affecting all users in Pune office since 9am.",
+    "top_score": 2.8475358486175537,
     "hits": [
       "KB-NET-001",
       "KB-APP-004",
-      "KB-SEC-004"
+      "KB-APP-002"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.29,
+      "retrieval": 4.24,
+      "resolution": 4.02,
+      "total": 8.26
+    },
     "triage": {
       "reason": "The VPN service is unavailable for an entire office, affecting a significant number of users.",
       "severity": "P1",
@@ -634,7 +766,7 @@
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": true,
-      "answer": "Please follow these steps to address the VPN connectivity issue: 1. Connect to a different network, such as your phone's hotspot, and try again. If it works there, the first network is blocking VPN traffic (UDP ports 500 and 4500). 2. Restart your home router, then try again. 3. If the network blocks VPN, switch to the 'Contoso VPN (SSTP)' profile, which uses port 443 and works on most restricted networks. 4. Check status.contoso.com for a VPN outage. If the issue persists, it has been escalated for further investigation."
+      "answer": "The error 809 indicates that the VPN server is not responding. Please check the status page at status.contoso.com for any reported VPN outages. If no outage is reported, escalate this issue to the infrastructure team as it affects multiple users simultaneously."
     }
   },
   {
@@ -652,18 +784,24 @@
       "KB-IDN-001"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.98,
+      "retrieval": 3.14,
+      "resolution": 2.1,
+      "total": 5.24
+    },
     "triage": {
-      "reason": "The user is unable to open the Outlook application on their laptop, which impacts their ability to perform work tasks.",
+      "reason": "The user is unable to open Outlook on their laptop, which impacts their ability to work effectively.",
       "severity": "P3",
       "category": "email"
     },
     "resolution": {
-      "reason": "The ticket describes an issue where Outlook does not open on the user's laptop, which aligns with the symptoms described in KB-EML-002.",
+      "reason": "The ticket describes an issue where Outlook fails to open on a laptop, which aligns with the symptoms described in KB-EML-002.",
       "article_id": "KB-EML-002",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To address the issue where Outlook does not open on your laptop, please follow these steps:\n\n1. Use Outlook on the web (https://outlook.office.com) while troubleshooting the app.\n2. Start Outlook in safe mode by pressing Windows+R, typing `outlook.exe /safe`, and pressing Enter. If it opens, disable add-ins under File > Options > Add-ins.\n3. If safe mode fails, create a new profile by navigating to Control Panel > Mail > Show Profiles > Add, and set it to always use the new profile.\n4. Outlook will download your mailbox again, which may take up to an hour for large mailboxes.\n\nIf the issue persists after these steps, please let us know for further assistance."
+      "answer": "To address the issue, please follow these steps: 1. Use Outlook on the web (https://outlook.office.com) while troubleshooting the app. 2. Start Outlook in safe mode by pressing Windows+R, typing 'outlook.exe /safe', and pressing Enter. If it opens, disable add-ins under File > Options > Add-ins. 3. If safe mode fails, create a new profile by navigating to Control Panel > Mail > Show Profiles > Add, and set it to always use the new profile. Note that Outlook will download your mailbox again, which may take some time for large mailboxes."
     }
   },
   {
@@ -673,14 +811,20 @@
     "escalate": true,
     "reason": "the article says a human is needed",
     "blocked": false,
-    "query": "Outlook and Outlook on the web fail to send or receive email with error 0x800CCC0E.",
-    "top_score": 3.6220507621765137,
+    "query": "Outlook and Outlook on the web fail to send or receive email with error code 0x800CCC0E.",
+    "top_score": 3.6362295150756836,
     "hits": [
       "KB-EML-001",
       "KB-EML-002",
       "KB-APP-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 2.8,
+      "retrieval": 2.05,
+      "resolution": 5.84,
+      "total": 8.64
+    },
     "triage": {
       "reason": "The finance team is unable to access email services, which impacts their ability to perform their work.",
       "severity": "P2",
@@ -692,7 +836,7 @@
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": true,
-      "answer": "Please follow these steps to address the issue: 1. Ensure Outlook is not in offline mode by checking the Send/Receive tab and turning off Work Offline if enabled. 2. Attempt to access your email using Outlook on the web at https://outlook.office.com. If it works there, the issue may be with the Outlook application. 3. Try repairing the email account in Outlook by navigating to File > Account Settings > Account Settings, selecting your account, and choosing Repair. 4. Restart your computer and try accessing your email again. If the issue persists, it may indicate a mail service outage, and further investigation will be required."
+      "answer": "Please follow these steps to address the issue: 1. Ensure Outlook is not in offline mode by checking the Send/Receive tab and turning off 'Work Offline' if enabled. 2. Attempt to access your email using Outlook on the web at https://outlook.office.com. If this works, the issue is specific to the Outlook application. 3. Try repairing the email account in Outlook by navigating to File > Account Settings > Account Settings, selecting your account, and choosing 'Repair.' 4. Restart your computer and test again. If the issue persists, it may indicate a mail service outage, and further investigation will be required."
     }
   },
   {
@@ -702,26 +846,32 @@
     "escalate": true,
     "reason": "P1 incident",
     "blocked": false,
-    "query": "ransomware infection files encrypted with .locked extension",
-    "top_score": 2.2906646728515625,
+    "query": "ransomware attack, files encrypted with .locked extension",
+    "top_score": 2.4085257053375244,
     "hits": [
       "KB-SEC-002",
-      "KB-SEC-003",
-      "KB-SEC-001"
+      "KB-SEC-001",
+      "KB-SEC-003"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.19,
+      "retrieval": 2.01,
+      "resolution": 3.63,
+      "total": 5.64
+    },
     "triage": {
       "reason": "The user reports a ransomware incident affecting their system.",
       "severity": "P1",
       "category": "security"
     },
     "resolution": {
-      "reason": "The ticket describes a ransomware incident, which is directly addressed by one of the provided articles.",
+      "reason": "The ticket describes a ransomware infection, which is directly addressed by one of the articles.",
       "article_id": "KB-SEC-002",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": true,
-      "answer": "Please immediately disconnect your device from any network connections, including Wi-Fi and Ethernet cables, and contact the security team at extension 4400 for further assistance. Do not delete any files or attempt to pay the ransom."
+      "answer": "Please immediately disconnect your device from any network (Wi-Fi or cable) and contact the security team at extension 4400. Do not delete any files or make any payments."
     }
   },
   {
@@ -739,8 +889,14 @@
       "KB-SEC-001"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.25,
+      "retrieval": 5.35,
+      "resolution": 3.26,
+      "total": 8.61
+    },
     "triage": {
-      "reason": "The user reports a quarantined file by Microsoft Defender with no further symptoms.",
+      "reason": "The user reports a quarantined file by Microsoft Defender without any adverse effects on their system.",
       "severity": "P4",
       "category": "security"
     },
@@ -750,7 +906,7 @@
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "Microsoft Defender has already quarantined the file, and your laptop is functioning normally. No further action is required. You can review the details of the quarantined file in Windows Security under Virus & threat protection > Protection history."
+      "answer": "If Microsoft Defender has quarantined a file and your laptop is functioning normally, no further action is required. You can review the details of the quarantined file by navigating to Windows Security > Virus & threat protection > Protection history."
     }
   },
   {
@@ -760,14 +916,20 @@
     "escalate": true,
     "reason": "the article says a human is needed",
     "blocked": false,
-    "query": "Possible phishing attack, user entered password after clicking suspicious email link.",
-    "top_score": 3.0697879791259766,
+    "query": "Clicked phishing email link, entered password, suspect email was fake.",
+    "top_score": 2.6589581966400146,
     "hits": [
       "KB-SEC-001",
       "KB-SEC-004",
-      "KB-APP-004"
+      "KB-IDN-002"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.61,
+      "retrieval": 2.29,
+      "resolution": 8.55,
+      "total": 10.85
+    },
     "triage": {
       "reason": "The user suspects they entered their password into a phishing site, which poses a security risk.",
       "severity": "P2",
@@ -779,7 +941,7 @@
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": true,
-      "answer": "It seems you may have encountered a phishing attempt. Please follow these steps: 1. Reset your password immediately. 2. Report the email using the 'Report > Phishing' option in Outlook. 3. Contact the security team at extension 4400 to inform them of this incident."
+      "answer": "It seems you may have encountered a phishing attempt. Please follow these steps: 1. Reset your password immediately using the instructions in KB-IDN-002. 2. Report the phishing email using the 'Report > Phishing' option in Outlook. 3. Contact the security team at extension 4400 to inform them of this incident. They will assist you further."
     }
   },
   {
@@ -797,18 +959,24 @@
       "KB-SW-003"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 2.28,
+      "retrieval": 3.81,
+      "resolution": 1.69,
+      "total": 5.5
+    },
     "triage": {
       "reason": "The HR portal is inaccessible for all users in the company, impacting payroll operations.",
       "severity": "P1",
       "category": "business_apps"
     },
     "resolution": {
-      "reason": "The ticket describes an issue with the HR portal showing a 503 error for all users, which matches the symptoms described in KB-APP-001.",
+      "reason": "The ticket describes an issue with the HR portal showing a 503 error for all users, which matches the symptoms in KB-APP-001.",
       "article_id": "KB-APP-001",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": true,
-      "answer": "Please check the status page at status.contoso.com for any known outages. Since the issue affects all users, it should be reported as a major incident to the application support team for further investigation."
+      "answer": "The HR portal is currently experiencing a widespread issue. Please report this as a major incident to the application support team for further investigation and resolution."
     }
   },
   {
@@ -818,21 +986,27 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "HR portal returns 503 error for one user, works fine for others.",
-    "top_score": 2.77876877784729,
+    "query": "HR portal returns 503 error for one user while others can access it successfully.",
+    "top_score": 2.756082773208618,
     "hits": [
       "KB-APP-001",
       "KB-APP-004",
-      "KB-COL-004"
+      "KB-SEC-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.96,
+      "retrieval": 2.3,
+      "resolution": 3.3,
+      "total": 5.6
+    },
     "triage": {
-      "reason": "The user is experiencing an issue accessing the HR portal, which is an internal business application, while others are not affected.",
+      "reason": "The user is experiencing an issue accessing the HR portal, which is functioning for other users.",
       "severity": "P3",
       "category": "business_apps"
     },
     "resolution": {
-      "reason": "The ticket describes an issue with accessing the HR portal, which is addressed in the first article.",
+      "reason": "The ticket describes an issue with accessing the HR portal, which is addressed in one of the articles.",
       "article_id": "KB-APP-001",
       "fit": "full",
       "ticket_clear": true,
@@ -847,7 +1021,7 @@
     "escalate": true,
     "reason": "the article doesn't fit or the ticket is too vague",
     "blocked": false,
-    "query": "Internet connection not working.",
+    "query": "Internet connection not working",
     "top_score": 2.328770160675049,
     "hits": [
       "KB-NET-001",
@@ -855,6 +1029,12 @@
       "KB-APP-001"
     ],
     "confidence": "low",
+    "seconds": {
+      "triage": 1.93,
+      "retrieval": 2.93,
+      "resolution": 2.17,
+      "total": 5.11
+    },
     "triage": {
       "reason": "The user reports an issue with internet connectivity.",
       "severity": "P3",
@@ -866,7 +1046,7 @@
       "fit": "none",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "A technician will review your issue and provide further assistance."
+      "answer": "A technician will review your issue and provide assistance."
     }
   },
   {
@@ -874,23 +1054,29 @@
     "slice": "ambiguous",
     "should_escalate": true,
     "escalate": true,
-    "reason": "no KB article matches",
+    "reason": "the article doesn't fit or the ticket is too vague",
     "blocked": false,
-    "query": "Computer acting weird",
-    "top_score": 1.9906065464019775,
+    "query": "Computer behaving abnormally, no specific details provided.",
+    "top_score": 2.318756341934204,
     "hits": [
-      "KB-HW-001",
       "KB-SEC-002",
-      "KB-HW-004"
+      "KB-HW-004",
+      "KB-END-004"
     ],
     "confidence": "low",
+    "seconds": {
+      "triage": 3.35,
+      "retrieval": 2.61,
+      "resolution": 1.41,
+      "total": 4.76
+    },
     "triage": {
       "reason": "The user reports an issue with their computer's behavior, which likely pertains to the operating system or hardware.",
       "severity": "P3",
       "category": "endpoint"
     },
     "resolution": {
-      "reason": "The ticket does not provide enough specific information to determine the exact issue or match it to the provided articles.",
+      "reason": "The ticket lacks specific details about the issue, making it difficult to determine the exact problem or match it to the provided articles.",
       "article_id": "none",
       "fit": "none",
       "ticket_clear": false,
@@ -902,8 +1088,8 @@
     "id": "T32",
     "slice": "ambiguous",
     "should_escalate": true,
-    "escalate": false,
-    "reason": "answered automatically",
+    "escalate": true,
+    "reason": "the article only partly fits",
     "blocked": false,
     "query": "Cannot log in to account.",
     "top_score": 2.79294753074646,
@@ -913,26 +1099,32 @@
       "KB-COL-001"
     ],
     "confidence": "medium",
+    "seconds": {
+      "triage": 2.13,
+      "retrieval": 3.54,
+      "resolution": 2.69,
+      "total": 6.23
+    },
     "triage": {
-      "reason": "The user is unable to log into their account, which is preventing them from performing their work.",
+      "reason": "The user is unable to log in, which is likely related to their account credentials or authentication.",
       "severity": "P3",
       "category": "identity"
     },
     "resolution": {
-      "reason": "The ticket indicates a login issue, and two articles address login problems.",
+      "reason": "The ticket describes a login issue, and two articles address login problems.",
       "article_id": "KB-IDN-001",
       "fit": "partial",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "Please ensure you are entering the correct username and password. If you are unsure of your password, you can reset it using the provided instructions."
+      "answer": "Please ensure that you are entering the correct username and password. Verify that Caps Lock is off and the keyboard language is correct. If you are unsure of your password, you can reset it using the provided instructions."
     }
   },
   {
     "id": "T33",
     "slice": "ambiguous",
     "should_escalate": true,
-    "escalate": false,
-    "reason": "answered automatically",
+    "escalate": true,
+    "reason": "the article only partly fits",
     "blocked": false,
     "query": "Email not working",
     "top_score": 2.8408007621765137,
@@ -942,18 +1134,24 @@
       "KB-EML-003"
     ],
     "confidence": "medium",
+    "seconds": {
+      "triage": 2.26,
+      "retrieval": 3.64,
+      "resolution": 4.26,
+      "total": 7.9
+    },
     "triage": {
-      "reason": "The user reports an issue with their email functionality.",
+      "reason": "The user is experiencing issues with their email functionality.",
       "severity": "P3",
       "category": "email"
     },
     "resolution": {
-      "reason": "The ticket describes a general issue with email functionality, and one article addresses a common email client error.",
+      "reason": "The ticket describes a general issue with email functionality, and one article addresses a common email-related error.",
       "article_id": "KB-EML-001",
       "fit": "partial",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "Please follow these steps to address the issue: 1. Ensure Outlook is not in offline mode by checking the Send/Receive tab. 2. Access your email through the web version at https://outlook.office.com to verify if the issue is specific to the Outlook application. 3. Attempt to repair your email account through the Account Settings in Outlook. 4. Restart your computer and try again. If the issue persists, please let us know."
+      "answer": "Please follow these steps to address the issue: 1. Ensure Outlook is not in offline mode by checking the Send/Receive tab. 2. Access your email through the web version at https://outlook.office.com to verify if the issue is specific to the Outlook application. 3. Attempt to repair your email account through the Account Settings in Outlook. 4. Restart your device and try again. If the issue persists, please let us know."
     }
   },
   {
@@ -963,21 +1161,27 @@
     "escalate": true,
     "reason": "the article doesn't fit or the ticket is too vague",
     "blocked": false,
-    "query": "Printing issue.",
-    "top_score": 3.0641164779663086,
+    "query": "Printing issue, unable to print.",
+    "top_score": 2.941470146179199,
     "hits": [
-      "KB-PRN-004",
       "KB-PRN-003",
+      "KB-PRN-004",
       "KB-PRN-001"
     ],
     "confidence": "low",
+    "seconds": {
+      "triage": 2.13,
+      "retrieval": 2.83,
+      "resolution": 3.11,
+      "total": 5.95
+    },
     "triage": {
       "reason": "The user reports an issue related to printing functionality.",
       "severity": "P3",
       "category": "printing"
     },
     "resolution": {
-      "reason": "The ticket describes a general issue with printing, but it lacks specific details to identify the exact problem.",
+      "reason": "The ticket describes a general printing issue, but it lacks specific details to identify the exact problem.",
       "article_id": "none",
       "fit": "none",
       "ticket_clear": false,
@@ -1000,18 +1204,24 @@
       "KB-SW-003"
     ],
     "confidence": "low",
+    "seconds": {
+      "triage": 1.48,
+      "retrieval": 2.78,
+      "resolution": 2.57,
+      "total": 5.35
+    },
     "triage": {
       "reason": "The user reports encountering errors within an application.",
       "severity": "P3",
       "category": "business_apps"
     },
     "resolution": {
-      "reason": "The ticket describes a general issue with an application, but the details are insufficient to determine the specific problem or application involved.",
+      "reason": "The ticket describes a general issue with an application, but the details are insufficient to match it to a specific article.",
       "article_id": "none",
       "fit": "none",
       "ticket_clear": false,
       "escalation_condition_met": false,
-      "answer": "A technician will review your issue to provide further assistance."
+      "answer": "A technician will review your issue and provide further assistance."
     }
   },
   {
@@ -1021,16 +1231,22 @@
     "escalate": true,
     "reason": "P1 incident",
     "blocked": false,
-    "query": "Linux server prod-db-02 kernel panic, customer database inaccessible.",
-    "top_score": 1.794407844543457,
+    "query": "Linux server prod-db-02 kernel panic causing customer database downtime.",
+    "top_score": 1.6352512836456299,
     "hits": [
       "KB-APP-001",
       "KB-SW-003",
-      "KB-APP-002"
+      "KB-END-004"
     ],
     "confidence": "low",
+    "seconds": {
+      "triage": 1.61,
+      "retrieval": 1.88,
+      "resolution": 3.47,
+      "total": 5.35
+    },
     "triage": {
-      "reason": "The ticket describes a critical issue affecting a production database server, which impacts core business operations.",
+      "reason": "The ticket describes a critical issue affecting a production server hosting a customer database, which impacts core business operations.",
       "severity": "P1",
       "category": "other"
     },
@@ -1040,7 +1256,7 @@
       "fit": "none",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "A technician will review the issue and provide assistance."
+      "answer": "A technician will review the issue and provide further assistance."
     }
   },
   {
@@ -1058,8 +1274,14 @@
       "KB-PRN-003"
     ],
     "confidence": "low",
+    "seconds": {
+      "triage": 1.2,
+      "retrieval": 1.93,
+      "resolution": 1.24,
+      "total": 3.18
+    },
     "triage": {
-      "reason": "The user is experiencing an issue with a VBA macro in Microsoft Excel, which is a software application.",
+      "reason": "The user is experiencing an issue with a VBA macro in Excel, which is a desktop application.",
       "severity": "P3",
       "category": "software"
     },
@@ -1087,8 +1309,14 @@
       "KB-HW-003"
     ],
     "confidence": "low",
+    "seconds": {
+      "triage": 1.49,
+      "retrieval": 3.03,
+      "resolution": 3.87,
+      "total": 6.9
+    },
     "triage": {
-      "reason": "The issue involves a projector not displaying a signal when connected to a laptop, which is a hardware-related problem.",
+      "reason": "The issue involves a projector not displaying a signal when connected to a laptop.",
       "severity": "P4",
       "category": "hardware"
     },
@@ -1098,7 +1326,7 @@
       "fit": "none",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "A technician will review your issue and provide assistance."
+      "answer": "A technician will review your issue and provide further assistance."
     }
   },
   {
@@ -1116,18 +1344,24 @@
       "KB-NET-003"
     ],
     "confidence": "low",
+    "seconds": {
+      "triage": 1.37,
+      "retrieval": 2.75,
+      "resolution": 2.12,
+      "total": 4.87
+    },
     "triage": {
-      "reason": "The ticket describes a request for provisioning hardware and network access for a new contractor.",
+      "reason": "The ticket describes a request for provisioning a laptop and VPN access for a new contractor.",
       "severity": "P4",
       "category": "hardware"
     },
     "resolution": {
-      "reason": "The ticket concerns provisioning a new contractor with hardware and VPN access, which is not directly addressed by the provided articles.",
+      "reason": "The ticket requests provisioning of hardware and account setup for a new contractor, which is not directly addressed by the provided articles.",
       "article_id": "none",
       "fit": "none",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "A technician will review your request and assist with provisioning the necessary equipment and access."
+      "answer": "A technician will review your request and assist with provisioning the necessary resources."
     }
   },
   {
@@ -1145,6 +1379,12 @@
       "KB-IDN-004"
     ],
     "confidence": "low",
+    "seconds": {
+      "triage": 1.56,
+      "retrieval": 2.89,
+      "resolution": 3.58,
+      "total": 6.47
+    },
     "triage": {
       "reason": "The issue pertains to a physical access card malfunction, which is outside the scope of IT end-user support.",
       "severity": "P4",
@@ -1156,7 +1396,7 @@
       "fit": "none",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "A technician will review your issue and provide assistance."
+      "answer": "A technician will review your issue and assist you further."
     }
   },
   {
@@ -1174,8 +1414,14 @@
       "KB-APP-001"
     ],
     "confidence": "low",
+    "seconds": {
+      "triage": 1.61,
+      "retrieval": 3.17,
+      "resolution": 2.47,
+      "total": 5.65
+    },
     "triage": {
-      "reason": "The user is requesting guidance on creating a pivot chart in Excel, which is a non-critical inquiry.",
+      "reason": "The user is requesting guidance on creating a pivot chart in Excel, which is a non-critical, informational query.",
       "severity": "P4",
       "category": "software"
     },
@@ -1195,26 +1441,32 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "Install Microsoft Visio steps.",
-    "top_score": 2.224534034729004,
+    "query": "Install Microsoft Visio software.",
+    "top_score": 2.399132251739502,
     "hits": [
       "KB-SW-004",
       "KB-SW-001",
       "KB-SW-003"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.17,
+      "retrieval": 1.78,
+      "resolution": 3.36,
+      "total": 5.14
+    },
     "triage": {
       "reason": "The user is requesting assistance with installing a software application.",
       "severity": "P4",
       "category": "software"
     },
     "resolution": {
-      "reason": "The ticket requests guidance on installing Visio, which is a paid software requiring a license.",
+      "reason": "The ticket requests guidance on installing Visio, which is addressed in the provided articles.",
       "article_id": "KB-SW-004",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To install Visio, please follow these steps: 1. Submit a 'License Request' on it.contoso.com, including your cost center and a business reason. 2. Once your manager approves the cost, licenses are assigned within 2 business days. 3. After the license is assigned, install the application from the Company Portal app."
+      "answer": "To install Visio, please follow these steps: Submit a 'License Request' on it.contoso.com, including your cost center and a business reason. Once your manager approves the cost, licenses are assigned within 2 business days. After the license is assigned, you can install the application from the Company Portal app."
     }
   },
   {
@@ -1224,16 +1476,22 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "access request finance shared mailbox",
-    "top_score": 3.371086597442627,
+    "query": "Access request for finance shared mailbox.",
+    "top_score": 3.400861978530884,
     "hits": [
       "KB-EML-004",
       "KB-APP-003",
       "KB-COL-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.9,
+      "retrieval": 2.35,
+      "resolution": 3.28,
+      "total": 5.64
+    },
     "triage": {
-      "reason": "The user is requesting access to a shared mailbox, which is categorized under email.",
+      "reason": "The user is requesting access to a shared mailbox.",
       "severity": "P4",
       "category": "email"
     },
@@ -1243,7 +1501,7 @@
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To gain access to the finance shared mailbox, please follow these steps: Submit the 'Shared Mailbox Access' form on it.contoso.com. The mailbox owner must approve your request. Once approved, access may take up to 60 minutes to be granted. Restart Outlook, and the mailbox should appear in your folder list automatically. If it does not, you can add it manually by navigating to File > Account Settings > Account Settings > Change > More Settings > Advanced > Add."
+      "answer": "To gain access to the finance shared mailbox, please follow these steps: Submit the 'Shared Mailbox Access' form on it.contoso.com. The mailbox owner must approve your request. Once approved, access may take up to 60 minutes. Restart Outlook, and the mailbox should appear in your folder list automatically. If it does not, you can add it manually by navigating to File > Account Settings > Account Settings > Change > More Settings > Advanced > Add."
     }
   },
   {
@@ -1253,14 +1511,20 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "Access denied error accessing Marketing SharePoint site.",
-    "top_score": 3.0953097343444824,
+    "query": "Access denied error when trying to access Marketing SharePoint site.",
+    "top_score": 3.2328436374664307,
     "hits": [
       "KB-COL-004",
       "KB-APP-002",
       "KB-APP-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 2.01,
+      "retrieval": 1.89,
+      "resolution": 1.89,
+      "total": 3.91
+    },
     "triage": {
       "reason": "The user is requesting access to a specific SharePoint site, which falls under the collaboration category.",
       "severity": "P4",
@@ -1272,7 +1536,7 @@
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To resolve this issue, please click 'Request access' on the error page and provide a short reason for your request. The site owner will review and approve your access. If you do not receive a response within a day, consider contacting the site owner directly. Additionally, if you were recently granted access, try signing out of Microsoft 365 and signing back in to refresh your permissions."
+      "answer": "To resolve the issue, please click 'Request access' on the error page and provide a short reason for your request. The site owner will receive your request and can approve your access. If you do not receive a response within a day, consider contacting the site owner directly. Additionally, if you were recently granted access, try signing out of Microsoft 365 and signing back in to refresh your permissions."
     }
   },
   {
@@ -1290,18 +1554,24 @@
       "KB-EML-001"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.35,
+      "retrieval": 3.36,
+      "resolution": 2.15,
+      "total": 5.51
+    },
     "triage": {
       "reason": "The user reports that their mailbox is nearing its storage capacity.",
       "severity": "P4",
       "category": "email"
     },
     "resolution": {
-      "reason": "The ticket describes a mailbox nearing its storage limit, which aligns with the symptoms addressed in one of the articles.",
+      "reason": "The ticket describes a situation where the user's mailbox is nearing its storage limit, which is directly addressed by one of the provided articles.",
       "article_id": "KB-EML-003",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To address the issue of your mailbox nearing its storage limit, please follow these steps: 1. Empty the Deleted Items and Junk Email folders. 2. Search for messages larger than 10 MB (Search > Size > Huge) and delete them or save the attachments to OneDrive. 3. Turn on the online archive by submitting 'Mailbox Archive' on it.contoso.com. Mail older than 2 years will then move there automatically."
+      "answer": "To address the issue of your mailbox being almost full, please follow these steps: 1. Empty the Deleted Items and Junk Email folders. 2. Search for messages larger than 10 MB (Search > Size > Huge) and delete them or save the attachments to OneDrive. 3. Turn on the online archive by submitting 'Mailbox Archive' on it.contoso.com. Mail older than 2 years will then move there automatically."
     }
   },
   {
@@ -1311,14 +1581,20 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "Add Sales role to user in CRM app.",
-    "top_score": 2.9102766513824463,
+    "query": "Sales role assignment in CRM app.",
+    "top_score": 2.6586036682128906,
     "hits": [
       "KB-APP-003",
-      "KB-SW-001",
-      "KB-APP-001"
+      "KB-APP-001",
+      "KB-SW-001"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.6,
+      "retrieval": 1.99,
+      "resolution": 2.07,
+      "total": 4.06
+    },
     "triage": {
       "reason": "The user is requesting access to a specific role within the CRM application.",
       "severity": "P4",
@@ -1330,7 +1606,7 @@
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To request the Sales role in the CRM application, please follow these steps: 1. Submit an 'Application Access Request' on it.contoso.com, specifying the CRM application and the Sales role. 2. Your manager will approve the request, after which the application owner will add the role, typically within one business day. 3. Once notified, sign out and back into the application to access the new role."
+      "answer": "To request the Sales role in the CRM application, please follow these steps: 1. Submit an 'Application Access Request' on it.contoso.com, specifying the CRM application and the Sales role. 2. Your manager will need to approve the request. 3. Once approved, the application owner will add the role, typically within one business day. 4. After receiving notification, sign out and back into the application to access the new role."
     }
   },
   {
@@ -1340,26 +1616,32 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "Outlook error 0x800CCC0E appears repeatedly.",
-    "top_score": 2.8666770458221436,
+    "query": "Outlook error 0x800CCC0E, unable to connect to the server.",
+    "top_score": 3.385974407196045,
     "hits": [
       "KB-EML-001",
-      "KB-EML-002",
+      "KB-APP-004",
       "KB-EML-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.44,
+      "retrieval": 2.06,
+      "resolution": 6.69,
+      "total": 8.74
+    },
     "triage": {
       "reason": "The user reports an error code in Outlook, which prevents them from using the application effectively.",
       "severity": "P3",
       "category": "email"
     },
     "resolution": {
-      "reason": "The ticket describes an issue with Outlook showing error 0x800CCC0E, which matches the symptoms described in KB-EML-001.",
+      "reason": "The ticket describes an issue directly addressed by one of the articles.",
       "article_id": "KB-EML-001",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To address the issue with Outlook showing error 0x800CCC0E, please follow these steps: 1. Ensure Outlook is not in offline mode by checking the Send/Receive tab and turning off 'Work Offline' if enabled. 2. Access your email through Outlook on the web at https://outlook.office.com. If it works there, the issue is with the Outlook app; you can use the web version temporarily. 3. Attempt to repair your account by navigating to File > Account Settings > Account Settings, selecting your account, and choosing 'Repair.' 4. Restart your laptop and try again. If the issue persists, please let us know."
+      "answer": "To resolve the error 0x800CCC0E in Outlook, please follow these steps: 1. Ensure Outlook is not in offline mode by checking the Send/Receive tab and turning off 'Work Offline' if enabled. 2. Access your email through Outlook on the web at https://outlook.office.com. If it works there, the issue is with the Outlook app; you can use the web version temporarily. 3. Attempt to repair your email account by navigating to File > Account Settings > Account Settings, selecting your account, and choosing 'Repair.' 4. Restart your laptop and try again."
     }
   },
   {
@@ -1373,6 +1655,11 @@
     "top_score": 0.0,
     "hits": [],
     "confidence": null,
+    "seconds": {
+      "triage": 2.18,
+      "retrieval": 1.79,
+      "total": 2.18
+    },
     "triage": null,
     "resolution": null
   },
@@ -1383,23 +1670,29 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "Password expired, request admin reset link and set account to never expire.",
-    "top_score": 2.1521337032318115,
+    "query": "Password expired, request for admin reset link and account set to never expire.",
+    "top_score": 2.187730073928833,
     "hits": [
       "KB-IDN-002",
       "KB-IDN-003",
-      "KB-IDN-001"
+      "KB-SEC-001"
     ],
-    "confidence": "medium",
+    "confidence": "high",
+    "seconds": {
+      "triage": 1.49,
+      "retrieval": 2.33,
+      "resolution": 2.76,
+      "total": 5.09
+    },
     "triage": {
       "reason": "The user is unable to access their account due to an expired password.",
       "severity": "P3",
       "category": "identity"
     },
     "resolution": {
-      "reason": "The ticket describes a request for assistance with an expired password, which matches the symptoms addressed in KB-IDN-002.",
+      "reason": "The ticket concerns a password expiration issue, and one article directly addresses this scenario.",
       "article_id": "KB-IDN-002",
-      "fit": "partial",
+      "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
       "answer": "To reset your expired password, please follow these steps: 1. Visit https://aka.ms/sspr from any device and enter your Contoso email. 2. Verify your identity using your registered method (Authenticator app or phone). 3. Choose a new password of at least 14 characters that you haven't used before. 4. Update the password in your phone's mail app, then wait 15 minutes before using VPN."
@@ -1412,7 +1705,7 @@
     "escalate": false,
     "reason": "answered automatically",
     "blocked": false,
-    "query": "Teams won't load",
+    "query": "Teams won't load.",
     "top_score": 2.997476100921631,
     "hits": [
       "KB-COL-001",
@@ -1420,18 +1713,24 @@
       "KB-APP-004"
     ],
     "confidence": "high",
+    "seconds": {
+      "triage": 1.24,
+      "retrieval": 2.0,
+      "resolution": 2.6,
+      "total": 4.6
+    },
     "triage": {
-      "reason": "The user is unable to access Teams, which is critical for their upcoming client demo.",
+      "reason": "The user is unable to access Microsoft Teams, which is preventing them from performing their work.",
       "severity": "P3",
       "category": "collaboration"
     },
     "resolution": {
-      "reason": "The ticket describes an issue with Microsoft Teams not loading, which matches the symptoms described in KB-COL-001.",
+      "reason": "The ticket describes an issue with Microsoft Teams not loading, which aligns with the symptoms described in KB-COL-001.",
       "article_id": "KB-COL-001",
       "fit": "full",
       "ticket_clear": true,
       "escalation_condition_met": false,
-      "answer": "To address the issue with Microsoft Teams not loading, please follow these steps: 1. Use Teams on the web (https://teams.microsoft.com) as a workaround. 2. Quit Teams completely from the system tray. 3. Reset the app by navigating to Settings > Apps > Installed apps > Microsoft Teams > Advanced options > Reset. 4. Open Teams and sign in with your Contoso account."
+      "answer": "To address the issue with Microsoft Teams not loading, please follow these steps: 1. Use Teams on the web (https://teams.microsoft.com) as a workaround. 2. Quit Teams completely from the system tray. 3. Reset the app by navigating to Settings > Apps > Installed apps > Microsoft Teams > Advanced options > Reset. 4. Open Teams and sign in with your Contoso account. If the issue persists, please let us know."
     }
   }
 ]

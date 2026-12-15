@@ -33,6 +33,8 @@ ticket -> Triage -> Retrieval -> Resolution -> escalation gate -> answer, or han
 16. **The Resolution agent reports checkable signals; confidence is computed in code.** It returns article_id, fit (full/partial/none), ticket_clear and escalation_condition_met, never a confidence number: a model's own confidence numbers are poorly calibrated, while categorical judgments can be checked against the eval set. A cited article that wasn't in the search results becomes fit = none.
 17. **The escalation gate is plain code (Swastik's), checked in this order:** blocked by the content filter, P1, no KB hit (top score below 2.0), the KB article's own escalation condition is met, low or medium confidence. The condition check fixed the day-one bug: T19, T24 and T27 (below P1, confident, article found) now escalate because the article's escalate_when says so and the ticket meets it.
 18. **Medium confidence escalates, chosen by replaying saved results** (scripts/regate.py, no model calls). Medium answered: recall 89%, precision 100%, missed T32 and T33. Medium escalated: recall 100%, precision 90%, T18 and T49 escalated unnecessarily. Missing a ticket that needs a human costs more than an unneeded escalation.
+19. **Triage and Retrieval run at the same time.** Neither needs the other's result. Shared search and embedding clients made no visible difference on their own; most of the time is model calls in sequence plus the distance from India to US regions. Average time per ticket in the full eval: 6.2 s.
+20. **EVAL_REPORT.md is generated from the results files** (scripts/make_report.py), so no number in it is typed by hand.
 
 ## Eval
 
@@ -54,8 +56,8 @@ Leakage check: the KB and the tickets were written by the same author, so ticket
 - [x] 3. Triage agent with structured output: severity 94%, category 98% (frozen)
 - [x] 4. Retrieval: LLM query rewrite + semantic search (hit@3 42/42, top-1 40/42)
 - [x] 5. Resolution agent + escalation gate: escalation recall 19/19, precision 19/21
-- [ ] 6. FastAPI endpoint; one ticket end to end
-- [ ] 7. Full eval run -> EVAL_REPORT.md
+- [x] 6. FastAPI endpoint (POST /tickets), per-stage timing
+- [x] 7. Full eval run -> EVAL_REPORT.md
 - [ ] 8. README + demo
 
 Stretch, only if ahead: Container Apps deploy, MCP ticket-db tool, GitHub Actions CI.
