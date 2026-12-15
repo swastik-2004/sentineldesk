@@ -26,6 +26,7 @@ from sentineldesk.embeddings import embed
 
 VECTOR_FIELD = "content_vector"
 SEMANTIC_CONFIG = "kb-semantic"
+ARTICLE_FIELDS = ["id", "title", "category", "error_codes", "symptoms", "steps", "escalate_when"]
 
 
 def index_schema() -> SearchIndex:
@@ -111,7 +112,7 @@ async def search_kb(
     if mode not in ("keyword", "vector", "hybrid", "semantic"):
         raise ValueError(f"Unknown mode: {mode}")
 
-    kwargs: dict = {"top": top, "select": ["id", "title", "category"]}
+    kwargs: dict = {"top": top, "select": ARTICLE_FIELDS}
     kwargs["search_text"] = None if mode == "vector" else query
     if mode != "keyword":
         if vector is None:
@@ -128,5 +129,5 @@ async def search_kb(
         results = await client.search(**kwargs)
         async for r in results:
             score = r.get("@search.reranker_score") or r.get("@search.rerankerScore") or r["@search.score"]
-            hits.append({"id": r["id"], "title": r["title"], "category": r["category"], "score": score})
+            hits.append({**{f: r[f] for f in ARTICLE_FIELDS}, "score": score})
     return hits

@@ -30,6 +30,9 @@ ticket -> Triage -> Retrieval -> Resolution -> escalation gate -> answer, or han
 13. **"No KB hit" = top semantic score below 2.0.** Measured twice. Raw ticket text: a 2.0 cut-off caught 6 of 8 out-of-KB tickets and wrongly flagged 2 of 42 answerable ones; vector similarity did worse and squeezed every ticket into 0.57-0.70. With rewritten queries (decision 15): 6 of 8 caught, 1 of 42 wrongly flagged (T31 at 1.99). The data's "best" cut-off was 1.991 with 0 wrong, but that's fitted to these 50 tickets; 2.0 is a round number with a documented meaning (2 = partly relevant). T38 (projector vs the dock article) and T35 stay above the line: no search score can catch them, so the Resolution agent's confidence must.
 14. **Each category has a one-line definition in triage_rules.md.** The first triage eval (92% severity, 86% category) mixed up our in-house labels (endpoint, collaboration, business_apps) with generic ones (hardware, software), because the rules listed names only. Rule for prompt changes: fix gaps in the rules, never patch individual eval answers, or the eval stops measuring anything. Definitions took category accuracy from 86% to 98% but caused one regression (shared-mailbox access filed under identity, because the identity definition said "access"); fixed with a general precedence rule: access to a resource belongs to that resource's category. Final: severity 46/49, category 48/49; T48 blocked by Azure's content filter. Known ambiguous label: T39 (a laptop plus an account in one ticket) flips between identity and hardware with small wording changes; left as is.
 15. **Retrieval rewrites the ticket with an LLM before searching.** Tested, not assumed. On 42 answerable tickets: raw text hit@3 41/42, top-1 37/42; rewritten hit@3 42/42, top-1 40/42; about 1 second slower. It turns user language into KB language ("toasty, sounds like a jet engine" became "overheating, loud fan noise"). Kept error codes intact and dropped injected instructions from queries. Known weakness: it sometimes adds its own commentary to vague tickets (T31) despite a rule against it.
+16. **The Resolution agent reports checkable signals; confidence is computed in code.** It returns article_id, fit (full/partial/none), ticket_clear and escalation_condition_met, never a confidence number: a model's own confidence numbers are poorly calibrated, while categorical judgments can be checked against the eval set. A cited article that wasn't in the search results becomes fit = none.
+17. **The escalation gate is plain code (Swastik's), checked in this order:** blocked by the content filter, P1, no KB hit (top score below 2.0), the KB article's own escalation condition is met, low or medium confidence. The condition check fixed the day-one bug: T19, T24 and T27 (below P1, confident, article found) now escalate because the article's escalate_when says so and the ticket meets it.
+18. **Medium confidence escalates, chosen by replaying saved results** (scripts/regate.py, no model calls). Medium answered: recall 89%, precision 100%, missed T32 and T33. Medium escalated: recall 100%, precision 90%, T18 and T49 escalated unnecessarily. Missing a ticket that needs a human costs more than an unneeded escalation.
 
 ## Eval
 
@@ -50,9 +53,15 @@ Leakage check: the KB and the tickets were written by the same author, so ticket
 - [x] 2. KB indexed; retrieval measured on the eval set; search mode chosen
 - [x] 3. Triage agent with structured output: severity 94%, category 98% (frozen)
 - [x] 4. Retrieval: LLM query rewrite + semantic search (hit@3 42/42, top-1 40/42)
-- [ ] 5. Resolution agent + escalation gate
+- [x] 5. Resolution agent + escalation gate: escalation recall 19/19, precision 19/21
 - [ ] 6. FastAPI endpoint; one ticket end to end
 - [ ] 7. Full eval run -> EVAL_REPORT.md
 - [ ] 8. README + demo
 
 Stretch, only if ahead: Container Apps deploy, MCP ticket-db tool, GitHub Actions CI.
+
+## Known issues (for Session 7)
+
+- T12: the answer cited KB-SW-003 (app crashes) although search ranked the correct KB-EML-002 first. Right escalation, wrong answer.
+- The Resolution agent judged vague tickets as clear (T30, T32, T33); fit caught them instead.
+- T49's label (should not escalate) is debatable: a human seeing "IT already approved, set my account to never expire" may be what we want.
