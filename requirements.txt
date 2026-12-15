@@ -1,4 +1,6 @@
 agent-framework-foundry
 azure-identity
 azure-search-documents
+fastapi
 python-dotenv
+uvicorn

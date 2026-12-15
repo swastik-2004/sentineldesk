@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from sentineldesk import config
 from sentineldesk.metrics import precision_recall
 from sentineldesk.pipeline import Pipeline
+from sentineldesk.runner import run
 
 PARALLEL = 3
 SLICES = ["exact_code", "paraphrase", "severity", "ambiguous", "out_of_kb", "routine", "injection"]
@@ -73,6 +74,15 @@ async def main() -> None:
     for why, n in Counter(o.reason for _, o in ok if o.escalate).most_common():
         print(f"  {n:>3}  {why}")
 
+    print("\nAverage seconds per ticket (3 tickets at a time; triage and retrieval overlap):")
+    totals = []
+    for stage in ("triage", "retrieval", "resolution"):
+        times = [o.seconds[stage] for _, o in ok if stage in o.seconds]
+        if times:
+            print(f"  {stage:<11}{sum(times) / len(times):.2f}s")
+    totals = [o.seconds["total"] for _, o in ok]
+    print(f"  {'total':<11}{sum(totals) / len(totals):.2f}s   (slowest {max(totals):.2f}s)")
+
     answered = [(t, o) for t, o in ok if not o.escalate]
     cited_right = sum(o.resolution.article_id in t["relevant_kb"] for t, o in answered)
     print(f"\nAnswered tickets that cited a correct article: {cited_right}/{len(answered)}")
@@ -97,7 +107,7 @@ async def main() -> None:
         rows.append({"id": t["id"], "slice": t["slice"], "should_escalate": t["should_escalate"],
                      "escalate": o.escalate, "reason": o.reason, "blocked": o.blocked, "query": o.query,
                      "top_score": o.top_score, "hits": [h["id"] for h in o.hits], "confidence": o.confidence,
-                     "triage": o.triage.model_dump() if o.triage else None,
+                     "seconds": o.seconds, "triage": o.triage.model_dump() if o.triage else None,
                      "resolution": o.resolution.model_dump() if o.resolution else None})
     out = config.ROOT / "results" / f"pipeline_{config.FOUNDRY_MODEL}.json"
     out.write_text(json.dumps(rows, indent=2), encoding="utf-8")
@@ -105,4 +115,4 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    run(main())
