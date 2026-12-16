@@ -12,6 +12,7 @@ short-lived clients. So we wrap the credential with a small cache: each token
 is fetched once and reused until 5 minutes before it expires.
 """
 import asyncio
+import logging
 import time
 from functools import lru_cache
 
@@ -19,6 +20,8 @@ from azure.core.credentials import AccessToken
 from azure.identity.aio import AzureCliCredential, ManagedIdentityCredential
 
 from sentineldesk import config
+
+log = logging.getLogger(__name__)
 
 REFRESH_MARGIN_SECONDS = 300  # get a new token when less than 5 minutes are left
 
@@ -44,7 +47,10 @@ class CachedCredential:
         async with self._lock:  # if several calls need a token at once, only one runs `az`
             token = self._fresh(scopes)
             if token is None:
+                started = time.perf_counter()
                 token = await self._inner.get_token(*scopes, **kwargs)
+                # Logged because a slow first request is usually a slow token fetch.
+                log.info("new token for %s in %.1f s", scopes[0], time.perf_counter() - started)
                 self._tokens[scopes] = token
             return token
 

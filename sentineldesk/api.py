@@ -3,6 +3,7 @@
 Run from the project folder:   uvicorn sentineldesk.api:app
 Then open http://127.0.0.1:8000/ for the demo page, or /docs for the API.
 """
+import logging
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -15,6 +16,11 @@ from sentineldesk import config
 from sentineldesk.clients import close_clients
 from sentineldesk.guard import Guard
 from sentineldesk.pipeline import Pipeline
+
+
+# Our own log lines at INFO; Azure SDK loggers stay at WARNING (they log every HTTP call at INFO).
+logging.basicConfig(format="%(asctime)s %(name)s: %(message)s")
+logging.getLogger("sentineldesk").setLevel(logging.INFO)
 
 
 class TicketIn(BaseModel):
