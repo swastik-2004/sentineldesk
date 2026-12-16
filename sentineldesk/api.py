@@ -1,14 +1,19 @@
 """SentinelDesk as a web service.
 
 Run from the project folder:   uvicorn sentineldesk.api:app
-Then open http://127.0.0.1:8000/docs to send tickets from the browser.
+Then open http://127.0.0.1:8000/ for the demo page, or /docs for the API.
 """
+import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+from sentineldesk import config
 from sentineldesk.clients import close_clients
+from sentineldesk.guard import Guard
 from sentineldesk.pipeline import Pipeline
 
 
@@ -31,6 +36,7 @@ class TicketOut(BaseModel):
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.pipeline = Pipeline()  # agents built once at startup, reused by every request
+    app.state.guard = Guard(config.PER_IP_LIMIT, config.PER_IP_WINDOW_SECONDS, config.DAILY_CAP)
     yield
     await close_clients()            # close the shared Azure connections on shutdown
 
@@ -38,13 +44,39 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="SentinelDesk", description="Multi-agent IT helpdesk triage", lifespan=lifespan)
 
 
+def client_ip(request: Request) -> str:
+    """The caller's IP address.
+
+    In Azure, requests arrive through Container Apps' ingress proxy, which appends the
+    real client address to X-Forwarded-For. Earlier entries in that header come from the
+    client and can be faked, so we take the last one.
+    """
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        return forwarded.split(",")[-1].strip()
+    return request.client.host if request.client else "unknown"
+
+
+STATIC_DIR = Path(__file__).parent / "static"
+
+
+@app.get("/", include_in_schema=False)
+async def demo_page() -> FileResponse:
+    """The demo page. It calls POST /tickets like any other client, so the guard applies to it too."""
+    return FileResponse(STATIC_DIR / "index.html")
+
+
 @app.get("/health")
 async def health() -> dict:
     return {"status": "ok"}
 
 
-@app.post("/tickets", response_model=TicketOut)
+@app.post("/tickets", response_model=TicketOut, responses={429: {"description": "Demo limit reached"}})
 async def submit_ticket(ticket: TicketIn, request: Request) -> TicketOut:
+    # Checked before any model call, so a rejected ticket costs nothing.
+    allowed, reason = request.app.state.guard.check(client_ip(request), time.time())
+    if not allowed:
+        raise HTTPException(status_code=429, detail=reason)
     o = await request.app.state.pipeline.handle(ticket.text)
     return TicketOut(
         escalate=o.escalate,

@@ -1,5 +1,10 @@
 """One shared, caching Azure credential for the whole app.
 
+Which identity: in Azure the app uses its managed identity (Azure gives the
+container an identity with no password; we grant it roles). On a laptop it uses
+your `az login`. We pick one explicitly instead of DefaultAzureCredential, which
+tries several in turn and could quietly use an identity we never gave roles to.
+
 AzureCliCredential gets a token by running the Azure CLI, and it does NOT cache:
 every call starts `az` again, which takes seconds on Windows. Azure SDK clients
 cache tokens themselves, but only inside one client object, and we create
@@ -11,7 +16,9 @@ import time
 from functools import lru_cache
 
 from azure.core.credentials import AccessToken
-from azure.identity.aio import AzureCliCredential
+from azure.identity.aio import AzureCliCredential, ManagedIdentityCredential
+
+from sentineldesk import config
 
 REFRESH_MARGIN_SECONDS = 300  # get a new token when less than 5 minutes are left
 
@@ -53,4 +60,8 @@ class CachedCredential:
 
 @lru_cache(maxsize=1)
 def get_credential() -> CachedCredential:
-    return CachedCredential(AzureCliCredential(process_timeout=60))
+    if config.USE_MANAGED_IDENTITY:
+        inner = ManagedIdentityCredential()  # system-assigned identity of the Container App
+    else:
+        inner = AzureCliCredential(process_timeout=60)
+    return CachedCredential(inner)
