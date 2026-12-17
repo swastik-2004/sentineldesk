@@ -1,6 +1,8 @@
-agent-framework-foundry
-azure-identity
-azure-search-documents
-fastapi
-python-dotenv
-uvicorn
+agent-framework-core==1.27.0
+agent-framework-foundry==2.0.0
+azure-identity==1.27.1
+azure-search-documents==12.1.0
+fastapi==0.168.1
+pydantic==2.14.4
+python-dotenv==1.2.4
+uvicorn==0.57.0

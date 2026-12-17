@@ -1,0 +1,8 @@
+# Never send these to the Docker build. The Dockerfile only copies sentineldesk/ and data/,
+# but this is a second lock in case someone later changes it to `COPY . .`.
+.env
+.venv/
+.git/
+__pycache__/
+*.pyc
+results/
