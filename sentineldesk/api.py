@@ -21,6 +21,7 @@ from sentineldesk.pipeline import Pipeline
 # Our own log lines at INFO; Azure SDK loggers stay at WARNING (they log every HTTP call at INFO).
 logging.basicConfig(format="%(asctime)s %(name)s: %(message)s")
 logging.getLogger("sentineldesk").setLevel(logging.INFO)
+log = logging.getLogger(__name__)
 
 
 class TicketIn(BaseModel):
@@ -80,8 +81,10 @@ async def health() -> dict:
 @app.post("/tickets", response_model=TicketOut, responses={429: {"description": "Demo limit reached"}})
 async def submit_ticket(ticket: TicketIn, request: Request) -> TicketOut:
     # Checked before any model call, so a rejected ticket costs nothing.
-    allowed, reason = request.app.state.guard.check(client_ip(request), time.time())
+    ip = client_ip(request)
+    allowed, reason = request.app.state.guard.check(ip, time.time())
     if not allowed:
+        log.info("rejected ticket from %s: %s", ip, reason)  # shows which IP the guard actually used
         raise HTTPException(status_code=429, detail=reason)
     o = await request.app.state.pipeline.handle(ticket.text)
     return TicketOut(
