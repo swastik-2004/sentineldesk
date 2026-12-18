@@ -58,7 +58,8 @@ def client_ip(request: Request) -> str:
 
     In Azure, requests arrive through Container Apps' ingress proxy, which appends the
     real client address to X-Forwarded-For. Earlier entries in that header come from the
-    client and can be faked, so we take the last one.
+    client and can be faked, so we take the last one. Checked on the live app: a request
+    sent with a fake 9.9.9.9 arrives as "9.9.9.9,<real IP>" and is counted against the real IP.
     """
     forwarded = request.headers.get("x-forwarded-for")
     if forwarded:
@@ -98,11 +99,10 @@ async def health() -> dict:
 async def submit_ticket(ticket: TicketIn, request: Request) -> TicketOut:
     # Checked before any model call, so a rejected ticket costs nothing.
     ip = client_ip(request)
-    # Raw header logged too, so we can see exactly what Azure's ingress sends.
-    log.info("ticket from %s (x-forwarded-for=%r)", ip, request.headers.get("x-forwarded-for"))
     allowed, reason = request.app.state.guard.check(ip, time.time())
     if not allowed:
-        log.info("rejected ticket from %s: %s", ip, reason)  # shows which IP the guard actually used
+        # Only rejections are logged with an IP: client IPs are personal data, and this is the useful signal.
+        log.info("rejected ticket from %s: %s", ip, reason)
         raise HTTPException(status_code=429, detail=reason)
     o = await request.app.state.pipeline.handle(ticket.text)
     return TicketOut(

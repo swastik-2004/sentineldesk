@@ -22,7 +22,7 @@ ticket -> Triage -> Retrieval -> Resolution -> escalation gate -> answer, or han
 5. **Eval-first.** 50 checked tickets across 7 slices; every change gets measured.
 6. **gpt-4o now, a mini model later.** Run both on the eval set; switch to the mini only if the numbers hold.
 7. **Reuse the AI-103 Azure setup.** Project ai103-practice, gpt-4o, text-embedding-3-small, search service ai103-search-swastik (free tier). Nothing bills while idle.
-8. **Keyless auth.** AzureCliCredential on the laptop; managed identity if deployed.
+8. **Keyless auth.** AzureCliCredential on the laptop, the Container App's managed identity in Azure (decision 23). Chosen explicitly by a setting, not DefaultAzureCredential, which tries several credentials in turn and could quietly use an identity that was never given roles.
 9. **Search roles split by layer.** Search Service Contributor to create the index, Search Index Data Contributor to load documents; the running app only needs Search Index Data Reader (least privilege: a compromised app can't edit or poison the KB).
 10. **One search document per KB article, no chunking.** Articles are about 100-150 words, so chunking would only split steps from the symptoms they belong to.
 11. **The vector embeds title + symptoms, not the steps.** Users describe symptoms, so that's what their query should match; steps are still keyword-searchable.
@@ -36,6 +36,21 @@ ticket -> Triage -> Retrieval -> Resolution -> escalation gate -> answer, or han
 19. **Triage and Retrieval run at the same time.** Neither needs the other's result. Shared search and embedding clients made no visible difference on their own; most of the time is model calls in sequence plus the distance from India to US regions. Average time per ticket in the full eval: 6.2 s.
 20. **EVAL_REPORT.md is generated from the results files** (scripts/make_report.py), so no number in it is typed by hand.
 
+## Deployment decisions (Session 9)
+
+21. **Azure Container Apps, Consumption plan, 0 to 1 replicas, East US 2.** It scales to zero when idle and the monthly free grant covers a demo's traffic. A VM would bill around the clock and need patching; AKS would mean running a Kubernetes cluster for one small app. East US 2 sits next to the Foundry models, which take most of each ticket's time. Trade-off: the first request after a quiet period waits for the container to start.
+22. **The image lives on GitHub Container Registry, with versioned tags (v1, v2, ...) and pinned package versions.** Azure Container Registry's Basic tier costs about $0.17 a day just to store one image. A tag like `latest` would hide which code is running, and Container Apps only rolls out a new revision when the image name changes; numbered tags also allow rollback. requirements.txt pins the exact versions tested locally, because the image installs packages fresh on every build.
+23. **A system-assigned managed identity with three narrow roles, found by testing with the real identity.**
+    - Foundry User on the ai103-practice project: triage, query rewrite and resolution (the Responses endpoint). The first live ticket failed with 403 on `agents/write` until this was added.
+    - Cognitive Services OpenAI User on the Foundry resource: embeddings. The agent framework sends them to the resource's `/openai/v1` endpoint, not the project's, so the project-scoped role wasn't enough (401 on the second try).
+    - Search Index Data Reader on the search service: queries only (decision 9).
+    It all worked on the laptop because a developer's own account has wider roles than the app's identity, which is why the deployed identity has to be tested directly.
+24. **A demo guard in front of the pipeline (guard.py, Swastik's):** at most 3 tickets per IP per rolling hour and 10 per rolling 24 hours for everyone together, checked before any model call, so a rejected ticket costs nothing. Sized from cost: each ticket is roughly Rs 1 of gpt-4o (estimated from prompt sizes) and 1 of the search service's 1,000 free semantic queries a month, so a fully used month stays near Rs 300 and leaves room for evals. Rolling windows rather than calendar days, so nobody can use the whole cap at 23:59 and again at 00:01. The limits are environment variables and can be changed on the Container App without a rebuild.
+25. **Guard counters live in memory (accepted limitation).** They reset whenever the container restarts or scales to zero, and each replica has its own; max 1 replica keeps a single set of counters. One live test, run while a setting change was rolling out, let more tickets through than the limit allowed; the likeliest cause is requests reaching both the old and the new replica, each with its own counters. For a portfolio demo that's acceptable, with the Rs 500 budget alert as the backstop (alerts warn, they don't stop spending). With real traffic the counters would move to a shared store such as Azure Table Storage.
+26. **The client IP is the last entry of X-Forwarded-For, verified on the live app.** Azure's ingress appends the real address to whatever the client sent: a request with a faked `9.9.9.9` arrives as `9.9.9.9,<real IP>`, and the guard counts it against the real IP. The header arrives without a port; strip_port() stays as a safeguard for proxies that add one. Only rejected tickets are logged with an IP, since client IPs are personal data.
+27. **HTTP liveness and readiness probes on /health, which deliberately doesn't check Foundry or Search.** A failed liveness probe restarts the container; a failed readiness probe stops traffic to it. If /health checked the search service, a search outage would restart the app in a loop and take the demo page down with it. The default TCP startup probe stays, to give Python and the agent framework time to start.
+28. **The demo page is served by the same app at /.** One origin, so no CORS setup and no API opened to other websites. The page calls POST /tickets like any other client, so the guard and input validation apply to it too, and it shows model output with textContent, never innerHTML, so a prompt-injected reply can't run script in a visitor's browser.
+
 ## Eval
 
 Slices: exact_code, paraphrase, severity, ambiguous, out_of_kb, injection, routine.
@@ -46,7 +61,7 @@ Leakage check: the KB and the tickets were written by the same author, so ticket
 ## Who writes what
 
 - Claude: setup code, SDK wiring, indexing, FastAPI, eval runner.
-- Swastik: escalation gate, confidence score, metric functions, Triage output schema.
+- Swastik: escalation gate, confidence score, metric functions, Triage and Resolution schemas, demo guard (guard.py).
 - Every part: why -> code -> defend (3 interview questions) -> modify it yourself.
 
 ## Build plan
@@ -58,12 +73,15 @@ Leakage check: the KB and the tickets were written by the same author, so ticket
 - [x] 5. Resolution agent + escalation gate: escalation recall 19/19, precision 19/21
 - [x] 6. FastAPI endpoint (POST /tickets), per-stage timing
 - [x] 7. Full eval run -> EVAL_REPORT.md
-- [ ] 8. README + demo
+- [x] 8. README + demo page
+- [x] 9. Deployed on Azure Container Apps with a managed identity, health probes and a demo guard
 
-Stretch, only if ahead: Container Apps deploy, MCP ticket-db tool, GitHub Actions CI.
+Next: GitHub Actions CI (offline checks, then build and deploy on every push), a timeout per pipeline stage, Application Insights tracing with one alert, a smaller model compared on the eval.
 
-## Known issues (for Session 7)
+## Known issues
 
 - T12: the answer cited KB-SW-003 (app crashes) although search ranked the correct KB-EML-002 first. Right escalation, wrong answer.
 - The Resolution agent judged vague tickets as clear (T30, T32, T33); fit caught them instead.
 - T49's label (should not escalate) is debatable: a human seeing "IT already approved, set my account to never expire" may be what we want.
+- No per-stage timeout yet: once, the first ticket after a local restart spent 127 s in retrieval. Tokens were ruled out (1.3 s each) and it didn't happen again, so the cause is unknown; a timeout that escalates the ticket would cap the wait.
+- Guard counters reset on restart and are per replica (decision 25).
