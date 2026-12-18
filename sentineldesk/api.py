@@ -44,6 +44,8 @@ class TicketOut(BaseModel):
 async def lifespan(app: FastAPI):
     app.state.pipeline = Pipeline()  # agents built once at startup, reused by every request
     app.state.guard = Guard(config.PER_IP_LIMIT, config.PER_IP_WINDOW_SECONDS, config.DAILY_CAP)
+    log.info("guard limits: %d per IP per %.0f s, %d per day",
+             config.PER_IP_LIMIT, config.PER_IP_WINDOW_SECONDS, config.DAILY_CAP)
     yield
     await close_clients()            # close the shared Azure connections on shutdown
 
@@ -60,8 +62,22 @@ def client_ip(request: Request) -> str:
     """
     forwarded = request.headers.get("x-forwarded-for")
     if forwarded:
-        return forwarded.split(",")[-1].strip()
+        return strip_port(forwarded.split(",")[-1])
     return request.client.host if request.client else "unknown"
+
+
+def strip_port(address: str) -> str:
+    """Some proxies write "ip:port". The port changes on every connection, so keeping it
+    would make every request look like a new visitor and the per-IP limit would never trigger.
+
+    "1.2.3.4:5678" -> "1.2.3.4", "[2001:db8::1]:443" -> "2001:db8::1", a bare address is unchanged.
+    """
+    address = address.strip()
+    if address.startswith("["):        # [IPv6]:port
+        return address[1:address.find("]")]
+    if address.count(":") == 1:        # IPv4:port (a bare IPv6 address has several colons)
+        return address.split(":")[0]
+    return address
 
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -82,6 +98,8 @@ async def health() -> dict:
 async def submit_ticket(ticket: TicketIn, request: Request) -> TicketOut:
     # Checked before any model call, so a rejected ticket costs nothing.
     ip = client_ip(request)
+    # Raw header logged too, so we can see exactly what Azure's ingress sends.
+    log.info("ticket from %s (x-forwarded-for=%r)", ip, request.headers.get("x-forwarded-for"))
     allowed, reason = request.app.state.guard.check(ip, time.time())
     if not allowed:
         log.info("rejected ticket from %s: %s", ip, reason)  # shows which IP the guard actually used
