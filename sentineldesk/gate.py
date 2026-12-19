@@ -1,6 +1,6 @@
 """The escalation gate: plain code that decides whether a ticket goes to a human. Swastik writes this.
 
-Check your work with:  python -m sentineldesk.gate
+Tests: tests/test_gate.py (run all with: pytest)
 """
 from typing import Literal
 
@@ -40,32 +40,3 @@ def should_escalate(triage: TriageResult | None, blocked: bool, top_score: float
     if c == "medium":
         return True, "the article only partly fits"
     return False, "answered automatically"
-
-
-if __name__ == "__main__":
-    def tri(severity="P3"):
-        return TriageResult(reason="x", severity=severity, category="email")
-
-    def res(fit="full", clear=True, condition=False):
-        return ResolutionResult(reason="x", article_id="KB-EML-001", fit=fit, ticket_clear=clear,
-                                escalation_condition_met=condition, answer="x")
-
-    cases = [
-        ("blocked by the content filter", dict(triage=None, blocked=True, top_score=0.0, resolution=None), True),
-        ("P1 incident", dict(triage=tri("P1"), blocked=False, top_score=3.5, resolution=res()), True),
-        ("no KB article matches", dict(triage=tri(), blocked=False, top_score=1.5, resolution=res()), True),
-        ("the article says a human is needed", dict(triage=tri("P2"), blocked=False, top_score=3.5,
-                                                    resolution=res(condition=True)), True),
-        ("the article doesn't fit", dict(triage=tri(), blocked=False, top_score=2.4, resolution=res(fit="none")), True),
-        ("the ticket is too vague", dict(triage=tri(), blocked=False, top_score=2.4, resolution=res(clear=False)), True),
-        ("clear ticket, full fit, strong match", dict(triage=tri(), blocked=False, top_score=3.2,
-                                                      resolution=res()), False),
-    ]
-    for name, kwargs, expected in cases:
-        escalate, reason = should_escalate(**kwargs)
-        assert escalate is expected, f"{name}: expected escalate={expected}, got {escalate} ({reason})"
-        assert isinstance(reason, str) and reason, f"{name}: return a reason"
-    assert confidence(res(fit="none"), 3.5) == "low"
-    assert confidence(res(clear=False), 3.5) == "low"
-    assert confidence(res(), 3.5) == "high"
-    print("All checks passed")

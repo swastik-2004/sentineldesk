@@ -1,6 +1,6 @@
 """Evaluation metrics. Swastik writes these.
 
-Check your work with:  python -m sentineldesk.metrics
+Tests: tests/test_metrics.py (run all with: pytest)
 """
 
 
@@ -34,19 +34,3 @@ def precision_recall(predicted: list[bool], expected: list[bool]) -> tuple[float
     recall = true_positive / (true_positive + false_negative) if (true_positive + false_negative) > 0 else 0.0
 
     return precision, recall
-
-
-if __name__ == "__main__":
-    assert hit_at_k(["A", "B", "C"], ["C"], 3) is True
-    assert hit_at_k(["A", "B", "C"], ["C"], 2) is False      # C is 3rd, so not in the top 2
-    assert hit_at_k(["A", "B", "C"], ["X", "A"], 1) is True  # any one relevant id is enough
-    assert hit_at_k(["A"], ["A"], 3) is True                 # fewer results than k is fine
-    assert hit_at_k([], ["A"], 3) is False                   # search returned nothing
-
-    p, r = precision_recall([True, True, False, False], [True, False, True, False])
-    assert (p, r) == (0.5, 0.5), (p, r)
-    p, r = precision_recall([True, True, True], [True, True, False])
-    assert abs(p - 2 / 3) < 1e-9 and r == 1.0, (p, r)
-    p, r = precision_recall([False, True], [True, True])
-    assert p == 1.0 and r == 0.5, (p, r)
-    print("All checks passed")
